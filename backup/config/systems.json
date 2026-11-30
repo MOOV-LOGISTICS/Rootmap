@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "active": true,
+      "en": "Port codes",
+      "id": "smwafz50krjc22",
+      "name": "港口代码",
+      "zh": "港口代码"
+    },
+    {
+      "active": true,
+      "en": "Booking matrix data",
+      "id": "smwafz50kd2rlh",
+      "name": "booking matrix数据",
+      "zh": "booking matrix数据"
+    },
+    {
+      "active": true,
+      "en": "LOT priority flag P",
+      "id": "smwagy8rekiz7r",
+      "name": "LOT优先级标记P",
+      "zh": "LOT优先级标记P"
+    },
+    {
+      "active": true,
+      "en": "Mode of transport (MOT)",
+      "id": "smwdc8dvqtdjmh",
+      "name": "运输模式(MOT)",
+      "zh": "运输模式(MOT)"
+    },
+    {
+      "active": true,
+      "en": "PO data",
+      "id": "smwdc8dvqcqg0a",
+      "name": "PO订单数据",
+      "zh": "PO订单数据"
+    },
+    {
+      "active": true,
+      "en": "booking number",
+      "id": "smwk3337tqpz65",
+      "name": "booking number",
+      "zh": "订舱编号"
+    }
+  ]
+}

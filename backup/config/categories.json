@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "active": true,
+      "den": "The same data is kept in several systems or files and the values disagree, so nobody knows which one is right.",
+      "dzh": "同一份数据在多个系统或文件里各存一份，数值互相对不上，不知道以哪份为准。",
+      "en": "Same data differs across systems",
+      "id": "source",
+      "zh": "多处数据不一致"
+    },
+    {
+      "active": true,
+      "den": "Fields, formats, codes or level of detail do not fit the need, or do not match between systems.",
+      "dzh": "字段、格式、编码或颗粒度不合用，或者在不同系统之间对不上。",
+      "en": "Data structure problems",
+      "id": "structure",
+      "zh": "数据结构问题"
+    },
+    {
+      "active": true,
+      "den": "People cannot see how a system works out a result, or where a number comes from.",
+      "dzh": "看不到系统是怎么算出结果的，或者说不清一个数字从哪里来。",
+      "en": "Lack of system transparency",
+      "id": "opacity",
+      "zh": "系统不透明"
+    },
+    {
+      "active": true,
+      "den": "Nobody owns the data and there are no rules for entering and maintaining it, so it is missing, wrong, outdated or duplicated.",
+      "dzh": "数据没有人负责，也没有录入和维护的规则，导致缺失、出错、过期或重复。",
+      "en": "No data owner or rules",
+      "id": "governance",
+      "zh": "数据缺少负责人和规则"
+    },
+    {
+      "active": true,
+      "den": "Data does not flow between systems by itself: people export and import by hand, or interfaces are missing or broken.",
+      "dzh": "数据不能在系统之间自动流转，要靠人工导出导入，或者接口缺失、出错。",
+      "en": "System integration gaps",
+      "id": "integration",
+      "zh": "系统集成问题"
+    },
+    {
+      "active": true,
+      "den": "People cannot get to the data or functions they need.",
+      "dzh": "需要用的数据或功能，相关的人没有权限或拿不到。",
+      "en": "Access and permissions",
+      "id": "access",
+      "zh": "权限与访问问题"
+    }
+  ]
+}

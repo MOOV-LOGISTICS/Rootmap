@@ -1,0 +1,921 @@
+<meta charset="utf-8">
+<title>MOOV RootMap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap">
+<style>
+/* Layout: a dark console bar over one working column on a dotted map grid. Indigo for structure, an indigo-to-mint gradient for the two moments that matter (the brand mark and "do it" actions), pink for what needs attention. */
+:root{
+  --bg:#F3F5FC; --dot:rgba(67,83,224,.14); --glow:rgba(124,140,255,.22); --glow2:rgba(61,224,200,.18);
+  --surface:#FFFFFF; --surface-2:#EEF1FB; --sheen:transparent;
+  --line:#DDE2F3; --line-strong:#BFC7E6;
+  --ink:#0E1330; --ink-2:#47507A; --ink-3:#6B7399;
+  --primary:#4353E0; --primary-ink:#FFFFFF; --primary-soft:#E4E8FF;
+  --aurora:#0B8A7A; --aurora-soft:#DDF6F1;
+  --flare:#D6336C; --flare-text:#B81F57; --flare-soft:#FDE7EF;
+  --grad:linear-gradient(100deg,#8090FF 0%,#3DE0C8 100%); --grad-ink:#071226;
+  --bar:#0B1024; --bar-ink:#ECEFFC; --bar-dim:rgba(236,239,252,.66);
+  --ok:#11794F; --ok-soft:#DFF5EA; --warn:#8F5A00; --warn-soft:#FCF0D6; --crit:#B4283A; --crit-soft:#FCE5E8;
+  --font:'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --display:'Chakra Petch','Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  --r:14px; --rc:9px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#090D1A; --dot:rgba(140,155,255,.13); --glow:rgba(110,124,255,.24); --glow2:rgba(61,224,200,.13);
+  --surface:#111730; --surface-2:#182042; --sheen:rgba(255,255,255,.06);
+  --line:#232C52; --line-strong:#3A4680;
+  --ink:#ECEFFC; --ink-2:#A9B1D6; --ink-3:#7F88B3;
+  --primary:#8C9BFF; --primary-ink:#0A0E1F; --primary-soft:#1E2756;
+  --aurora:#4FE3CD; --aurora-soft:#0F3A38;
+  --flare:#FF6FA3; --flare-text:#FF8FB8; --flare-soft:#3C1630;
+  --bar:rgba(9,13,26,.82);
+  --ok:#5CD6A0; --ok-soft:#0E3526; --warn:#F2C063; --warn-soft:#3A2B0C; --crit:#FF8A8A; --crit-soft:#401820;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#090D1A; --dot:rgba(140,155,255,.13); --glow:rgba(110,124,255,.24); --glow2:rgba(61,224,200,.13);
+  --surface:#111730; --surface-2:#182042; --sheen:rgba(255,255,255,.06);
+  --line:#232C52; --line-strong:#3A4680;
+  --ink:#ECEFFC; --ink-2:#A9B1D6; --ink-3:#7F88B3;
+  --primary:#8C9BFF; --primary-ink:#0A0E1F; --primary-soft:#1E2756;
+  --aurora:#4FE3CD; --aurora-soft:#0F3A38;
+  --flare:#FF6FA3; --flare-text:#FF8FB8; --flare-soft:#3C1630;
+  --bar:rgba(9,13,26,.82);
+  --ok:#5CD6A0; --ok-soft:#0E3526; --warn:#F2C063; --warn-soft:#3A2B0C; --crit:#FF8A8A; --crit-soft:#401820;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.55;min-height:100vh;
+  background:
+    radial-gradient(820px 380px at 12% -90px,var(--glow),transparent 70%),
+    radial-gradient(700px 340px at 96% -70px,var(--glow2),transparent 70%),
+    radial-gradient(circle at 1px 1px,var(--dot) 1.2px,transparent 0) 0 0/26px 26px,
+    var(--bg);
+  background-repeat:no-repeat,no-repeat,repeat,repeat}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:#0B1024}
+a{color:var(--primary)}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font-family:var(--display);font-size:27px;font-weight:700;letter-spacing:.005em;line-height:1.25}
+h2{font-size:15px;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bar);color:var(--bar-ink);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.bar::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#8090FF 25%,#3DE0C8 75%,transparent);opacity:.75}
+.bar-in{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;padding-block:11px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:.03em;color:var(--bar-ink);text-decoration:none;white-space:nowrap}
+.brand img{display:block;height:26px;width:auto}
+.nav{display:flex;gap:4px;flex:1 1 auto;min-width:0}
+.nav a{position:relative;color:var(--bar-dim);text-decoration:none;padding:7px 12px;border-radius:8px;font-size:13.5px;white-space:nowrap}
+.nav a:hover{color:var(--bar-ink);background:rgba(255,255,255,.07)}
+.nav a[aria-current="page"]{color:var(--bar-ink);font-weight:600}
+.nav a[aria-current="page"]::after{content:"";position:absolute;left:12px;right:12px;bottom:1px;height:2px;border-radius:2px;background:var(--grad)}
+.bar-right{display:flex;align-items:center;gap:10px}
+.lang{display:flex;padding:2px;border:1px solid rgba(255,255,255,.16);border-radius:99px;background:rgba(255,255,255,.05)}
+.lang button{border:0;background:transparent;color:var(--bar-dim);padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer}
+.lang button.on{background:rgba(255,255,255,.92);color:#0B1024}
+
+.wrap{max-width:1200px;margin:0 auto;padding-block:30px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+.note{border:1px solid var(--line);background:var(--surface);border-radius:var(--rc);padding:9px 14px;font-size:13px;color:var(--ink-2)}
+.note.warn{background:var(--warn-soft);border-color:transparent;color:var(--warn)}
+.note.crit{background:var(--crit-soft);border-color:transparent;color:var(--crit)}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px}
+.head p{margin:4px 0 0;color:var(--ink-2);font-size:13.5px;max-width:70ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:inset 0 1px 0 var(--sheen)}
+.panel-pad{padding:20px 22px}
+.muted{color:var(--ink-3)}
+.mono{font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* buttons, inputs */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);padding:7px 15px;border-radius:var(--rc);cursor:pointer;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--primary)}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:var(--primary-ink);font-weight:600}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.accent{background:var(--grad);border-color:transparent;color:var(--grad-ink);font-weight:700}
+.btn.accent:hover{filter:brightness(1.07) saturate(1.1)}
+.btn.danger{color:var(--crit);border-color:var(--crit)}
+.btn.small{padding:4px 10px;font-size:12.5px}
+.btn.link{border:0;background:none;padding:0;color:var(--primary);text-decoration:underline;text-underline-offset:2px}
+.in,.sel,.ta{width:100%;border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--rc);padding:8px 11px;min-width:0}
+.ta{resize:vertical;min-height:84px;line-height:1.6}
+.in::placeholder,.ta::placeholder{color:var(--ink-3)}
+.in:focus,.sel:focus,.ta:focus{outline:2px solid var(--primary);outline-offset:0;border-color:var(--primary)}
+.in[disabled],.sel[disabled]{opacity:.6}
+.seg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:99px;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:5px 16px;border-radius:99px;cursor:pointer;font-size:13px;color:var(--ink-2)}
+.seg button.on{background:var(--primary);color:var(--primary-ink);font-weight:600}
+
+/* pills */
+.pill{display:inline-flex;align-items:center;gap:6px;padding:1px 10px;border-radius:99px;font-size:12px;line-height:1.75;white-space:nowrap;background:var(--primary-soft);color:var(--ink)}
+.pill.uncat{background:var(--flare-soft);color:var(--flare-text);font-weight:600}
+.pill.sys{background:transparent;border:1px solid var(--line-strong);color:var(--ink-2)}
+.st{font-weight:600}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st-new{background:var(--surface-2);color:var(--ink-2)}
+.st-confirmed{background:var(--primary-soft);color:var(--primary)}
+.st-attributed{background:var(--aurora-soft);color:var(--aurora)}
+.st-solutioning{background:var(--warn-soft);color:var(--warn)}
+.st-resolved{background:var(--ok-soft);color:var(--ok)}
+.st-wontfix{background:transparent;color:var(--ink-3);border:1px solid var(--line)}
+.tag{font-family:var(--display);font-size:10.5px;font-weight:700;letter-spacing:.05em;padding:0 6px;border-radius:5px;background:var(--grad);color:var(--grad-ink);vertical-align:middle}
+.tag.grey{font-family:var(--font);letter-spacing:0;background:var(--surface-2);color:var(--ink-3);border:1px solid var(--line)}
+
+/* issue list */
+.pill.cust{background:var(--aurora-soft);color:var(--aurora);font-weight:600}
+.filters{display:grid;grid-template-columns:minmax(160px,2fr) repeat(5,minmax(104px,1fr)) auto;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-size:12px;font-weight:600;color:var(--ink-3);padding:10px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr{cursor:pointer}
+.tbl tbody tr:hover{background:var(--surface-2)}
+.tbl tbody tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--primary)}
+.tbl td.mono{color:var(--primary)}
+.tbl .ttl{font-weight:600;color:var(--ink);text-decoration:none}
+.tbl .ttl:hover{color:var(--primary)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.empty{padding:56px 20px;text-align:center;color:var(--ink-2)}
+.empty b{display:block;font-family:var(--display);font-size:19px;color:var(--ink);margin-bottom:6px}
+.empty .btn{margin-top:18px}
+
+/* new issue + forms */
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+.panel:has(#new-raw){border-color:transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--grad) border-box;border-width:1.5px}
+.panel:has(#new-raw:disabled){background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(100deg,#8090FF,#3DE0C8,#FF6FA3,#8090FF,#3DE0C8,#FF6FA3,#8090FF) border-box;background-size:auto,200% 100%;animation:sweep 2.2s linear infinite}
+@keyframes sweep{from{background-position:0 0,0 0}to{background-position:0 0,100% 0}}
+#new-raw{border:0;background:transparent;padding:4px 2px;font-size:15.5px;line-height:1.75;min-height:230px}
+#new-raw:focus{outline:0}
+.orig{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--rc);padding:12px 14px;color:var(--ink-2);max-height:420px;overflow:auto}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 16px}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld.full{grid-column:1/-1}
+.fld label,.lbl{font-size:12.5px;font-weight:600;color:var(--ink-2);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fld .hint{font-size:12px;color:var(--ink-3)}
+.opt{font-weight:400;color:var(--ink-3)}
+.sub{grid-column:1/-1;font-size:12.5px;font-weight:600;color:var(--ink-3);border-top:1px solid var(--line);padding-top:15px;margin-top:4px}
+.catpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.catopt{display:flex;flex-direction:column;gap:3px;text-align:left;border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--rc);padding:9px 12px 10px;cursor:pointer;min-width:0}
+.catopt b{font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:8px}
+.catopt b::before{content:"";flex:none;width:14px;height:14px;border-radius:4px;border:1.5px solid var(--line-strong);background:var(--surface)}
+.catopt span{font-size:12px;line-height:1.5;color:var(--ink-3);padding-left:22px}
+.catopt:hover{border-color:var(--primary)}
+.catopt.on{border-color:var(--primary);background:var(--primary-soft);box-shadow:inset 0 0 0 1px var(--primary)}
+.catopt.on b::before{border-color:var(--primary);background:var(--primary);box-shadow:inset 0 0 0 2px var(--surface)}
+.rcrow+.rcrow{margin-top:6px}
+.catopt.on span{color:var(--ink-2)}
+.catopt.un{border-style:dashed}
+.cdesc{margin:-4px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-3)}
+.crow2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 0 12px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.crow2 .in{font-size:12.5px;color:var(--ink-2)}
+.syspick{display:flex;flex-wrap:wrap;gap:6px}
+.chipbtn{border:1px solid var(--line-strong);background:var(--surface);border-radius:99px;padding:3px 12px;font-size:12.5px;cursor:pointer;color:var(--ink-2)}
+.chipbtn:hover{border-color:var(--primary)}
+.chipbtn.on{background:var(--primary);border-color:var(--primary);color:var(--primary-ink);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.end{justify-content:flex-end}
+.grow{flex:1 1 160px;min-width:0}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line-strong);border-top-color:var(--primary);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin,.panel:has(#new-raw:disabled){animation:none}}
+
+/* detail */
+.dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px 18px;margin:0}
+.dl dt{font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.dl dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.head .mono{color:var(--primary);font-size:14px;margin-bottom:2px}
+.cmt{display:flex;flex-direction:column;gap:3px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cmt:last-of-type{border-bottom:0}
+.cmt-meta{font-size:12px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.cmt-meta b{color:var(--ink);font-weight:600}
+.cmt-body{white-space:pre-wrap;overflow-wrap:anywhere}
+.hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:13px}
+.hist li{position:relative;padding-left:18px;border-left:1px solid var(--line-strong)}
+.hist li::before{content:"";position:absolute;left:-4.5px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--primary)}
+.hist .chg{color:var(--ink-2);overflow-wrap:anywhere}
+.hist del{color:var(--ink-3)}
+
+/* causes */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.ccard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:inset 0 1px 0 var(--sheen);padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ccard.attn{border-color:var(--flare)}
+.ccard.zero{background:transparent;border-style:dashed;box-shadow:none}
+.ccard-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ccard-n{font-family:var(--display);font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;color:var(--primary)}
+.ccard.attn .ccard-n{color:var(--flare-text)}
+.ccard.zero .ccard-n{color:var(--ink-3)}
+.ccard ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.ccard li{display:flex;gap:10px;min-width:0}
+.ccard li a{color:var(--ink);text-decoration:none;min-width:0;overflow-wrap:anywhere}
+.ccard li a:hover{color:var(--primary)}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.chart.full{grid-column:1/-1}
+.chart p{margin:2px 0 16px;font-size:12.5px;color:var(--ink-3)}
+.bars{display:flex;flex-direction:column;gap:9px}
+.brow{display:grid;grid-template-columns:minmax(90px,38%) minmax(0,1fr) 28px;gap:10px;align-items:center;border:0;background:none;padding:2px 0;text-align:left;cursor:pointer;border-radius:4px;width:100%}
+.brow:hover .bfill{filter:brightness(1.15)}
+.brow:hover .blab{color:var(--primary)}
+.blab{overflow-wrap:anywhere;font-size:13px}
+.btrack{height:14px;display:flex}
+.bfill{height:100%;background:var(--primary);border-radius:0 4px 4px 0;min-width:3px}
+.bfill.attn{background:var(--flare)}
+.bval{font-family:var(--display);font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.heat-wrap{overflow-x:auto}
+.heat{border-collapse:separate;border-spacing:3px;font-size:12.5px}
+.heat th{font-weight:500;color:var(--ink-2);text-align:left;padding:4px 8px;white-space:nowrap}
+.heat thead th{text-align:center;max-width:110px;white-space:normal;vertical-align:bottom;font-size:12px}
+.heat td{width:64px;min-width:52px;height:36px;text-align:center;border-radius:6px;font-family:var(--display);font-variant-numeric:tabular-nums;font-weight:700;background:var(--surface-2);color:var(--ink-3)}
+.heat td.has{cursor:pointer}
+.heat td.has:hover{outline:2px solid var(--aurora);outline-offset:-1px}
+
+/* map: root causes on the left, systems on the right, one line per pair that shares issues */
+.maphead,.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(48px,1.15fr) minmax(0,1fr)}
+.maphead{font-size:12.5px;font-weight:600;color:var(--ink-3);margin-bottom:6px}
+.maphead span:last-child{grid-column:3}
+.map{align-items:start}
+.mlinks{display:block;width:100%;overflow:visible}
+.mlink{fill:none;stroke:url(#mg);opacity:.5;vector-effect:non-scaling-stroke;cursor:pointer;transition:opacity .15s}
+.mlink.attn{stroke:var(--flare)}
+.mlink:hover,.mlink:focus-visible{opacity:1;outline:0}
+.mnode{height:38px;margin:4px 0;width:100%;min-width:0;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid var(--line);background:var(--surface-2);border-radius:var(--rc);cursor:pointer;text-align:left}
+.mnode.r{flex-direction:row-reverse}
+.mnode:hover{border-color:var(--primary)}
+.mnode.attn{border-color:var(--flare)}
+.mlab{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.mcnt{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums;color:var(--primary)}
+.mnode.attn .mcnt{color:var(--flare-text)}
+
+/* config */
+.cfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.cfg h2{margin-bottom:8px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px auto;gap:8px;align-items:center;padding:6px 0}
+.crow.sys{grid-template-columns:minmax(0,1fr) 44px auto}
+.crow.off .in{color:var(--ink-3);text-decoration:line-through}
+.crow .cnt{text-align:right;color:var(--ink-3);font-family:var(--display);font-variant-numeric:tabular-nums;font-size:13px}
+.crow.addrow{border-top:1px solid var(--line);margin-top:8px;padding-top:14px}
+
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0B1024;color:#ECEFFC;border:1px solid rgba(140,155,255,.45);padding:9px 18px;border-radius:99px;font-size:13px;z-index:20;max-width:calc(100% - 32px);box-shadow:0 8px 30px rgba(9,13,26,.35)}
+
+@media (max-width:860px){
+  .cols,.charts,.cfg{grid-template-columns:minmax(0,1fr)}
+  .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filters .q{grid-column:1/-1}
+}
+@media (max-width:640px){
+  h1{font-size:23px}
+  .form{grid-template-columns:minmax(0,1fr)}
+  .dl{grid-template-columns:minmax(0,1fr);gap:2px 0}
+  .dl dd{margin-bottom:10px}
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+  .tbl td{padding:2px 0;border:0}
+  .tbl tbody tr:hover td:first-child{box-shadow:none}
+  .crow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .nav{order:3;flex-basis:100%;overflow-x:auto}
+  .mnode{padding:0 8px;gap:6px}
+}
+</style>
+
+<header class="bar"><div class="bar-in" id="bar"></div></header>
+<main class="wrap" id="main"></main>
+<div id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+'use strict';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls = {
+  get(k, d){ try { const v = localStorage.getItem('rm.' + k); return v == null ? d : v; } catch (e) { return d; } },
+  set(k, v){ try { localStorage.setItem('rm.' + k, v); } catch (e) {} },
+  del(k){ try { localStorage.removeItem('rm.' + k); } catch (e) {} },
+};
+const other = l => l === 'zh' ? 'en' : 'zh';
+const hasCJK = s => /[㐀-鿿]/.test(s);
+const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const clone = o => JSON.parse(JSON.stringify(o ?? null));
+
+/* ---------- text ---------- */
+const T = {
+  nav_issues:['问题库','Issues'], nav_causes:['根因视图','Root causes'], nav_config:['设置','Setup'],
+  new_issue:['新建问题','New issue'],
+  b_memory:['预览模式：没有连接到共享数据库，这里输入的内容不会保存。','Preview mode: not connected to the shared database. Nothing entered here is saved.'],
+  b_slow:['暂时连不上数据库，显示的内容可能不是最新的。','The database cannot be reached yet. What you see may be out of date.'],
+  b_readonly:['你目前只有查看权限，不能新建或修改。','You have view access only. You cannot add or change records.'],
+  b_dberr:['数据库连接已中断，请刷新页面。','The database connection was lost. Reload the page.'],
+  loading:['正在加载问题库…','Loading issues…'],
+  issues_h:['问题库','Issues'], issues_sub:['共 {0} 条记录','{0} records'], issues_sub_f:['显示 {0} / {1} 条','Showing {0} of {1}'],
+  f_q:['搜索标题、描述、编号','Search title, description, ID'], f_cause:['全部根因','All root causes'], f_system:['全部数据','All data'],
+  f_status:['全部状态','All statuses'], f_author:['全部提出人','All reporters'], f_clear:['清除筛选','Clear'],
+  c_code:['编号','ID'], c_title:['标题','Title'], c_cause:['根因类别','Root cause'], c_systems:['涉及数据','Data involved'],
+  c_by:['提出人','Reporter'], c_date:['日期','Date'], c_status:['状态','Status'],
+  empty_t:['还没有问题记录','No issues recorded yet'],
+  empty_d:['把你发现的系统或数据问题写成一段话，RootMap 会整理成一条结构化记录。','Describe a system or data problem in a paragraph and RootMap turns it into a structured record.'],
+  empty_f:['没有符合筛选条件的记录。','No records match these filters.'],
+  uncat:['待归类','Uncategorised'], nosys:['未指定数据','No data given'],
+  you:['我','You'], someone:['同事','A colleague'],
+  st_new:['新建','New'], st_confirmed:['已确认','Confirmed'], st_attributed:['已归因','Root cause set'],
+  st_solutioning:['方案中','Solution in progress'], st_resolved:['已解决','Resolved'], st_wontfix:['不处理','Won\'t fix'],
+  sev_blocker:['阻塞业务','Blocks work'], sev_workaround:['需人工绕行','Needs manual workaround'], sev_minor:['体验差','Inconvenient'],
+  fr_daily:['每天','Daily'], fr_weekly:['每周','Weekly'], fr_occasional:['偶发','Occasional'],
+  new_h:['新建问题','New issue'],
+  new_sub1:['用中文或英文写下你发现的问题：现象、你认为的原因、想到的方案，都可以写在一起。','Write what you found in Chinese or English. Symptoms, suspected cause and solution ideas can all go in one paragraph.'],
+  new_ph:['例如：TMS 里的订单状态和财务系统里的对不上，每周对账都要手工导 Excel 核对…','e.g. Order status in the TMS does not match the finance system, so weekly reconciliation is done by hand in Excel…'],
+  ai_run:['整理成记录','Structure it'], ai_skip:['跳过，手动填写','Skip and fill in by hand'], ai_busy:['正在整理，通常需要十几秒…','Structuring. This usually takes ten seconds or more…'],
+  ai_stop:['停止','Stop'], ai_none:['自动整理在这个页面不可用，请手动填写。','Automatic structuring is not available on this page. Fill in the fields by hand.'],
+  ai_err:['自动整理没有成功（{0}）。可以重试，或手动填写。','Structuring did not work ({0}). Try again or fill in by hand.'],
+  e_rate_limited:['请求过于频繁','too many requests'], e_refused:['内容被拒绝处理','the text was declined'], e_invalid_json:['返回格式不正确','the reply was not readable'],
+  e_session_expired:['登录已过期','your session expired'], e_other:['服务暂时不可用','the service is unavailable'],
+  need_text:['请先输入问题描述。','Enter a description first.'],
+  step2_sub:['检查并修改右侧内容，没提到的字段可以先留空。','Check and correct the fields on the right. Leave anything not mentioned blank.'],
+  orig:['原文','Original text'], back_edit:['返回修改原文','Edit the original'],
+  ai_tag:['AI','AI'], ai_tag_t:['由 AI 根据原文填写，请核对','Filled in by AI from the original text. Please check.'],
+  untr:['未翻译','Not translated'],
+  l_title:['标题','Title'], l_description:['问题描述','Description'], l_rootCause:['根因类别','Root cause category'], l_causeNote:['根因说明','Root cause notes'],
+  l_systems:['涉及数据','Data involved'], l_solutionIdea:['初步方案想法','Solution ideas'], l_severity:['严重程度','Severity'],
+  l_frequency:['发生频率','Frequency'], l_departments:['影响部门','Departments affected'], l_workaround:['当前绕行办法','Current workaround'], l_status:['状态','Status'],
+  optional:['选填','optional'], more_fields:['补充信息（选填）','More detail (optional)'],
+  h_causeNote:['这个问题为什么会发生。AI 会根据原文归纳，可以修改。','Why this problem happens. AI summarises it from the original text; edit as needed.'],
+  sys_add_ph:['添加数据名称，如：订单状态','Add a data name, e.g. order status'], add:['添加','Add'], sys_new:['新','new'], sys_none:['还没有数据项，在下面输入名称添加。','No data items yet. Type a name below to add one.'],
+  cat_suggest:['AI 建议新类别：「{0}」','AI suggests a new category: "{0}"'], cat_use:['添加并使用','Add and use'], cat_new_opt:['新类别：{0}','New category: {0}'],
+  not_set:['未填写','Not set'], save:['保存','Save'], saving:['正在保存…','Saving…'], cancel:['取消','Cancel'], edit:['编辑','Edit'],
+  need_title:['请填写标题。','Enter a title.'], saved:['已保存','Saved'], saved_untr:['已保存，但没有生成译文','Saved, but no translation was generated'],
+  save_fail:['保存失败，请重试。','Could not save. Try again.'],
+  back_list:['← 返回问题库','← Back to issues'], not_found:['找不到这条记录，可能已被删除。','This record was not found. It may have been deleted.'],
+  reported:['{0} 提出于 {1}','Reported by {0} on {1}'], updated:['最近修改：{0}，{1}','Last changed by {0}, {1}'],
+  comments:['评论','Comments'], cmt_ph:['写下补充或看法，中文英文都可以…','Add context or a view, in Chinese or English…'], cmt_post:['发表评论','Post comment'],
+  cmt_none:['还没有评论。','No comments yet.'], cmt_tr:['译文','Translated'], cmt_orig:['查看原文','Show original'], cmt_trv:['查看译文','Show translation'],
+  history:['修改历史','Change history'], h_created:['创建了这条记录','created this record'], h_changed:['修改了','changed'],
+  del:['删除此问题','Delete this issue'], del_q:['确认删除？评论和历史会一起删除，无法恢复。','Delete this issue? Its comments and history go too. This cannot be undone.'], del_yes:['确认删除','Delete'], deleted:['已删除','Deleted'],
+  causes_h:['根因视图','Root causes'], causes_sub:['{0} 个问题，{1} 个待归类，涉及 {2} 类数据','{0} issues, {1} uncategorised, {2} kinds of data involved'],
+  l_customers:['涉及客户','Customers involved'], c_customers:['客户','Customer'], f_customer:['全部客户','All customers'],
+  cust_add_ph:['添加客户名称','Add a customer name'], cfg_cust:['客户清单','Customers'], cust_name:['客户名称','Customer name'],
+  uncat_d:['暂时判断不了，先放这里，之后再归类。选它会清空其他选择。','Not sure yet. Park it here and categorise later. Choosing this clears the other choices.'],
+  cat_new_d:['AI 建议的新类别，保存时会加入类别清单。','A new category suggested by AI. It joins the list when you save.'],
+  cat_dzh:['中文解释：什么情况算这一类','Chinese explanation: what belongs here'], cat_den:['英文解释','English explanation'],
+  cfg_cats_d:['解释会显示在新建问题的类别选项上，AI 归类时也按这份解释判断。','Explanations appear on the category options when recording an issue. AI uses the same text to categorise.'],
+  multi:['可多选','select all that apply'],
+  m_map:['图谱','Map'], ch_map:['根因与数据的关联','How root causes connect to data'],
+  ch_map_d:['线越粗，这个根因在这类数据上的问题越多。点击节点或连线查看对应的问题。','Thicker lines mean more issues for that root cause in that data. Select a node or a line to see them.'],
+  m_cards:['卡片','Cards'], m_charts:['图表','Charts'], causes_empty:['记录问题之后，这里会按根因分组显示。','Once issues are recorded they are grouped here by root cause.'],
+  n_issues:['{0} 个问题','{0} issues'], none_yet:['暂无问题','No issues yet'], more:['还有 {0} 条，查看全部','{0} more, see all'],
+  ch_cause:['各根因的问题数','Issues by root cause'], ch_cause_d:['点击一行，查看该根因下的问题。一个问题有多个根因时，每个根因各计一次。','Select a row to see its issues. An issue with several root causes counts once for each.'],
+  ch_sys:['各类数据的问题数','Issues by data'], ch_sys_d:['一个问题涉及多类数据时，每类各计一次。','An issue involving several kinds of data counts once for each.'],
+  ch_heat:['根因 × 数据','Root cause by data'], ch_heat_d:['颜色越深，该类数据在该根因下的问题越多。点击格子查看问题。','Darker cells mean more issues for that data under that root cause. Select a cell to see them.'],
+  cfg_h:['设置','Setup'], cfg_sub:['停用的选项不会出现在新建表单里，已有记录保持不变。','Options switched off no longer appear in new forms. Existing records keep them.'],
+  cfg_cats:['根因类别','Root cause categories'], cfg_sys:['数据清单','Data items'], zh_name:['中文名称','Chinese name'], en_name:['英文名称','English name'],
+  sys_name:['数据名称','Data name'], off:['停用','Switch off'], on:['启用','Switch on'], cfg_sys_empty:['还没有数据项。可以在这里添加，也可以在新建问题时添加。','No data items yet. Add them here or while recording an issue.'],
+};
+const t = (k, ...a) => { const e = T[k]; let s = e ? e[S.lang === 'zh' ? 0 : 1] : k; a.forEach((v, i) => { s = s.replace('{' + i + '}', v); }); return s; };
+
+const STATUSES = ['new','confirmed','attributed','solutioning','resolved','wontfix'];
+const SEVS = ['blocker','workaround','minor'];
+const FREQS = ['daily','weekly','occasional'];
+const BI = ['title','description','causeNote','solutionIdea','departments','workaround'];
+const DEFAULT_CATS = [
+  {id:'source', zh:'多处数据不一致', en:'Same data differs across systems', active:true},
+  {id:'structure', zh:'数据结构问题', en:'Data structure problems', active:true},
+  {id:'opacity', zh:'系统不透明', en:'Lack of system transparency', active:true},
+  {id:'governance', zh:'数据缺少负责人和规则', en:'No data owner or rules', active:true},
+  {id:'integration', zh:'系统集成问题', en:'System integration gaps', active:true},
+  {id:'access', zh:'权限与访问问题', en:'Access and permissions', active:true},
+];
+const DEFAULT_DESC = {
+  source:{zh:'同一份数据在多个系统或文件里各存一份，数值互相对不上，不知道以哪份为准。', en:'The same data is kept in several systems or files and the values disagree, so nobody knows which one is right.'},
+  structure:{zh:'字段、格式、编码或颗粒度不合用，或者在不同系统之间对不上。', en:'Fields, formats, codes or level of detail do not fit the need, or do not match between systems.'},
+  opacity:{zh:'看不到系统是怎么算出结果的，或者说不清一个数字从哪里来。', en:'People cannot see how a system works out a result, or where a number comes from.'},
+  governance:{zh:'数据没有人负责，也没有录入和维护的规则，导致缺失、出错、过期或重复。', en:'Nobody owns the data and there are no rules for entering and maintaining it, so it is missing, wrong, outdated or duplicated.'},
+  integration:{zh:'数据不能在系统之间自动流转，要靠人工导出导入，或者接口缺失、出错。', en:'Data does not flow between systems by itself: people export and import by hand, or interfaces are missing or broken.'},
+  access:{zh:'需要用的数据或功能，相关的人没有权限或拿不到。', en:'People cannot get to the data or functions they need.'},
+};
+
+/* ---------- state ---------- */
+const S = {
+  lang: ls.get('lang', (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en'),
+  route: {name:'issues'}, mode:'loading', slow:false, dbErr:false, canWrite:true, aiOff:false,
+  me:{id:null, name:''}, names:{}, asked:new Set(),
+  f:{q:'', cause:'', system:'', customer:'', status:'', author:''},
+  causeMode: ls.get('causeMode', 'map'),
+  draft:null, edit:null, saving:false, cmt:'', posting:false, showOrig:new Set(), confirmDel:false,
+  composing:false, pending:false,
+};
+const col = {issues:new Map(), comments:new Map(), history:new Map()};
+const DEFAULT_CUSTS = [{id:'lidl', name:'Lidl', active:true}, {id:'pepco', name:'Pepco', active:true}];
+const cfg = {categories:null, systems:null, customers:null};
+const customers = () => (cfg.customers && Array.isArray(cfg.customers.items)) ? cfg.customers.items : DEFAULT_CUSTS;
+const custName = id => { const s = customers().find(x => x.id === id); return s ? s.name : id; };
+let db = null, userApi = null, sampleFn = null, aiCtl = null;
+const TAB = newId('t');
+
+const cats = () => (cfg.categories && Array.isArray(cfg.categories.items)) ? cfg.categories.items : DEFAULT_CATS;
+const systems = () => (cfg.systems && Array.isArray(cfg.systems.items)) ? cfg.systems.items : [];
+const catById = id => cats().find(c => c.id === id);
+const catD = (c, l) => (c && (c['d' + l] || (DEFAULT_DESC[c.id] && DEFAULT_DESC[c.id][l]))) || '';
+const catDesc = id => { if (id === 'uncat') return t('uncat_d'); const c = catById(id); return catD(c, S.lang) || catD(c, other(S.lang)); };
+const catName = id => { const c = catById(id); return c ? (c[S.lang] || c[other(S.lang)] || id) : t('uncat'); };
+const sysLabel = s => s[S.lang] || s.name || s[other(S.lang)] || s.id;
+const sysName = id => { const s = systems().find(x => x.id === id); return s ? sysLabel(s) : id; };
+const sysFind = (list, n) => { const k = String(n).toLowerCase(); return list.find(s => [s.name, s.zh, s.en].some(x => x && x.toLowerCase() === k)); };
+const realCauses = d => { const v = Array.isArray(d.rootCause) ? d.rootCause : [d.rootCause]; return [...new Set(v.filter(x => catById(x)))]; };
+const causesOf = d => { const r = realCauses(d); return r.length ? r : ['uncat']; };
+const bt = o => !o ? '' : typeof o === 'string' ? o : (o[S.lang] || o[other(S.lang)] || '');
+const isFb = o => !!(o && typeof o === 'object' && !o[S.lang] && o[other(S.lang)]);
+const nameOf = id => S.names[id] || (id && id === S.me.id ? (S.me.name || t('you')) : (!id && S.mode === 'memory' ? t('you') : t('someone')));
+const fmtDate = (iso, time) => { if (!iso) return ''; const d = new Date(iso); if (isNaN(d)) return ''; const loc = S.lang === 'zh' ? 'zh-CN' : 'en-GB';
+  return time ? d.toLocaleString(loc, {dateStyle:'medium', timeStyle:'short'}) : d.toLocaleDateString(loc, {dateStyle:'medium'}); };
+const issuesArr = () => [...col.issues].map(([id, d]) => ({id, ...d})).sort((a, b) => (b.num || 0) - (a.num || 0));
+
+/* ---------- store ---------- */
+async function putDoc(c, id, data){ if (db) await db.doc(c + '/' + id).set(data); col[c].set(id, data); }
+async function delDoc(c, id){ if (db) await db.doc(c + '/' + id).delete(); col[c].delete(id); }
+async function putCfg(name, items){ const data = {items}; if (db) await db.doc('config/' + name).set(data); cfg[name] = data; }
+
+function subscribe(){
+  const definitive = new Set(); const total = 6;
+  const timer = setTimeout(() => { if (definitive.size < total) { S.slow = true; if (S.mode === 'loading') S.mode = 'db'; schedule(); } }, 10000);
+  const mark = (key, snap) => { if (S.mode === 'loading' && key === 'issues') S.mode = 'db';
+    if (!snap.metadata.fromCache) { definitive.add(key); if (definitive.size === total) { clearTimeout(timer); S.slow = false; } } };
+  const fail = () => { clearTimeout(timer); S.dbErr = true; if (S.mode === 'loading') S.mode = 'db'; schedule(); };
+  for (const c of ['issues','comments','history']) {
+    db.collection(c).limit(1000).onSnapshot(snap => { const m = new Map(); snap.docs.forEach(d => m.set(d.id, d.data())); col[c] = m; mark(c, snap); resolveNames(); schedule(); }, fail);
+  }
+  for (const n of ['categories','systems','customers']) {
+    db.doc('config/' + n).onSnapshot(snap => { cfg[n] = snap.exists ? snap.data() : null; mark(n, snap); schedule(); }, fail);
+  }
+}
+async function resolveNames(){
+  if (!userApi) return;
+  const ids = new Set();
+  col.issues.forEach(d => { ids.add(d.createdBy); ids.add(d.updatedBy); });
+  col.comments.forEach(d => ids.add(d.by)); col.history.forEach(d => ids.add(d.by));
+  const need = [...ids].filter(x => x && !S.asked.has(x)); if (!need.length) return;
+  need.forEach(x => S.asked.add(x));
+  try { const ps = await userApi.profiles(need); for (const id of need) if (ps[id] && ps[id].name) S.names[id] = ps[id].name; schedule(); } catch (e) {}
+}
+async function nextNum(){
+  let n = 1; col.issues.forEach(d => { if ((d.num || 0) >= n) n = d.num + 1; });
+  if (db) { try { const ref = db.doc('config/counter'); const r = await ref.acquire({holder:TAB, ttlMs:5000}); const s = await ref.get();
+    const c = s.exists ? (Number(s.data().next) || 1) : 1; n = Math.max(n, c);
+    if (r && r.acquired) { try { await ref.update({next:n + 1}); } catch (e) { await ref.set({next:n + 1}); } } } catch (e) {} }
+  return n;
+}
+
+/* ---------- AI ---------- */
+const aiReady = () => !!sampleFn && !S.aiOff;
+function aiFail(e){ const c = (e && e.code) || 'upstream_error';
+  if (['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)) S.aiOff = true; return c; }
+const aiMsg = c => T['e_' + c] ? t('e_' + c) : t('e_other');
+async function translate(obj, from, to){
+  if (!aiReady()) return null;
+  const nm = {zh:'Simplified Chinese', en:'English'};
+  try {
+    const r = await sampleFn.json('Translate every value of the JSON object below from ' + nm[from] + ' to ' + nm[to] +
+      '. It is text from an internal IT issue tracker at a logistics company. Keep system names, field names, codes and numbers unchanged. Translate faithfully and plainly; add nothing. ' +
+      'Reply with only a JSON object that has exactly the same keys.\n\n' + JSON.stringify(obj), {modelTier:'quick'});
+    return (r && typeof r === 'object') ? r : null;
+  } catch (e) { aiFail(e); return null; }
+}
+function extractPrompt(raw){
+  const cl = cats().filter(c => c.active !== false).map(c => '- ' + c.id + ': ' + c.zh + ' / ' + c.en + (catD(c, 'en') || catD(c, 'zh') ? '. Meaning: ' + (catD(c, 'en') || catD(c, 'zh')) : '')).join('\n');
+  const sl = systems().filter(s => s.active !== false).map(s => s.zh && s.en && s.zh !== s.en ? s.zh + ' = ' + s.en : s.name).join('; ') || '(none yet)';
+  return 'You are structuring one issue report for an internal tracker of system and data problems at a logistics company. ' +
+  'The report is free text in Chinese or English. Turn it into one structured record.\n\n' +
+  'Rules:\n' +
+  '- Use only facts the report gives. If something is not mentioned, return null for that field (or [] for a list). Never invent facts. The one exception is causeNote, described below.\n' +
+  '- Every text field is an object {"zh": "...", "en": "..."}: Simplified Chinese and English that say the same thing. Keep system names, field names and codes unchanged in both.\n' +
+  '- title: one line naming the symptom (about 30 Chinese characters / 70 English characters at most).\n' +
+  '- description: do NOT copy or lightly edit the report. Rewrite it as a polished, organised summary that a colleague with no background can understand: 2 to 5 complete sentences covering what goes wrong, in which system or process, and the impact on the business. Remove filler, repetition and spoken-style wording, fix grammar, and keep every concrete fact (names, numbers, how often). Neutral, professional tone.\n' +
+  '- rootCause: an array of category ids from the list below, the most important first. Usually one; give two or three only when the report clearly describes several distinct causes. Always judge at least one; use [] only if none fits.\n' +
+  '- newCategory: only when rootCause is [] and a clearer category name is evident, as {"zh","en"}; otherwise null.\n' +
+  '- causeNote: 1 to 3 sentences summarising why this problem happens, synthesised from the report rather than copied. If the reporter explained the cause, condense it. If not, infer the most likely cause from the symptoms and word it as a likelihood ("可能是…" / "Likely…"). It must agree with rootCause. Never null.\n' +
+  '- solutionIdea: only if the reporter proposed something; otherwise null.\n' +
+  '- systems: despite the field name, list the kinds of business DATA the problem concerns (for example order status, freight amount, inventory quantity, customer master data, delivery dates) as 1 to 4 short noun phrases in the language of the report. Do not put system or tool names here; name those in the description. Reuse the exact wording from the known list when it means the same data, even if the report is in the other language.\n' +
+  '- customers: names of the external customers (clients of the logistics company, for example a retailer) whose orders, shipments or data the problem concerns. Reuse the exact spelling from the known list when it is the same customer, whatever the letter case. [] if no customer is mentioned.\n' +
+  '- severity: "blocker" (work is blocked), "workaround" (people work around it by hand), "minor" (inconvenient), or null.\n' +
+  '- frequency: "daily", "weekly", "occasional", or null.\n' +
+  '- departments: teams affected, or null. workaround: how people cope today, or null.\n' +
+  '- lang: "zh" or "en", the language the report is written in.\n\n' +
+  'Root cause categories (id: Chinese / English):\n' + cl + '\n\nChoose the category whose meaning matches the report. If two fit, choose the one that most directly produces the symptom.\n\nKnown data items (where two names are joined by "=" they are the Chinese and English name of one item; return just one of them): ' + sl + '\nKnown customers: ' + (customers().filter(s => s.active !== false).map(s => s.name).join(', ') || '(none yet)') + '\n\n' +
+  'Reply with only a JSON object of this shape:\n' +
+  '{"lang":"zh","title":{"zh":"","en":""},"description":{"zh":"","en":""},"rootCause":["id"],"newCategory":null,"causeNote":null,"solutionIdea":null,"systems":[],"customers":[],"severity":null,"frequency":null,"departments":null,"workaround":null}\n\n' +
+  'Report:\n"""\n' + raw.slice(0, 20000) + '\n"""';
+}
+const cleanBi = v => { if (!v || typeof v !== 'object') return null; const o = {}; for (const l of ['zh','en']) if (typeof v[l] === 'string' && v[l].trim()) o[l] = v[l].trim(); return (o.zh || o.en) ? o : null; };
+
+function blankF(){ return {title:'', description:'', causeNote:'', solutionIdea:'', departments:'', workaround:'', rootCause:[], systems:[], newSystems:[], customers:[], newCustomers:[], severity:'', frequency:''}; }
+function startDraft(){ S.draft = {raw: ls.get('draftRaw', ''), step:1, busy:false, err:'', base:{}, f:blankF(), ai:new Set(), aiVals:{}, suggest:null, newCat:null, formLang:S.lang, srcLang:S.lang}; }
+function applyAI(r){
+  const d = S.draft, L = S.lang, O = other(L); d.formLang = L; d.base = {}; d.f = blankF(); d.ai = new Set(); d.aiVals = {}; d.suggest = null; d.newCat = null;
+  r = (r && typeof r === 'object') ? r : {};
+  d.srcLang = (r.lang === 'zh' || r.lang === 'en') ? r.lang : (hasCJK(d.raw) ? 'zh' : 'en');
+  for (const k of BI) { const v = cleanBi(r[k]); if (v) { d.base[k] = v; d.f[k] = v[L] || v[O] || ''; d.ai.add(k); } }
+  d.f.rootCause = [...new Set((Array.isArray(r.rootCause) ? r.rootCause : [r.rootCause]).filter(x => { const c = catById(x); return c && c.active !== false; }))]; d.ai.add('rootCause'); d.aiVals.rootCause = JSON.stringify(d.f.rootCause);
+  if (!d.f.rootCause.length) { const nc = cleanBi(r.newCategory); if (nc && nc.zh && nc.en) d.suggest = nc; }
+  if (Array.isArray(r.systems)) { for (const raw of r.systems) { const n = String(raw || '').trim(); if (!n) continue;
+    const ex = sysFind(systems(), n);
+    if (ex) { if (!d.f.systems.includes(ex.id)) d.f.systems.push(ex.id); } else if (!d.f.newSystems.some(x => x.toLowerCase() === n.toLowerCase())) d.f.newSystems.push(n); }
+    if (d.f.systems.length || d.f.newSystems.length) d.ai.add('systems'); }
+  if (Array.isArray(r.customers)) { for (const raw of r.customers) { const n = String(raw || '').trim(); if (!n) continue;
+    const ex = customers().find(s => s.name.toLowerCase() === n.toLowerCase());
+    if (ex) { if (!d.f.customers.includes(ex.id)) d.f.customers.push(ex.id); } else if (!d.f.newCustomers.some(x => x.toLowerCase() === n.toLowerCase())) d.f.newCustomers.push(n); }
+    if (d.f.customers.length || d.f.newCustomers.length) d.ai.add('customers'); }
+  if (SEVS.includes(r.severity)) { d.f.severity = r.severity; d.ai.add('severity'); d.aiVals.severity = r.severity; }
+  if (FREQS.includes(r.frequency)) { d.f.frequency = r.frequency; d.ai.add('frequency'); d.aiVals.frequency = r.frequency; }
+}
+async function runAI(){
+  const d = S.draft; if (!d.raw.trim()) { toast(t('need_text')); return; }
+  if (!aiReady()) { manual(); return; }
+  d.busy = true; d.err = ''; aiCtl = new AbortController(); render();
+  try { const r = await sampleFn.json(extractPrompt(d.raw.trim()), {signal:aiCtl.signal}); applyAI(r); d.step = 2; }
+  catch (e) { const c = aiFail(e); if (c !== 'cancelled') d.err = S.aiOff ? t('ai_none') : t('ai_err', aiMsg(c)); }
+  d.busy = false; render(); if (d.step === 2) window.scrollTo(0, 0);
+}
+function manual(){ const d = S.draft; if (!d.raw.trim()) { toast(t('need_text')); return; }
+  d.step = 2; d.base = {}; d.f = blankF(); d.f.description = d.raw.trim(); d.ai = new Set(); d.aiVals = {}; d.suggest = null; d.newCat = null;
+  d.formLang = hasCJK(d.raw) ? 'zh' : 'en'; d.srcLang = d.formLang; render(); window.scrollTo(0, 0); }
+
+/* ---------- saving ---------- */
+async function collect(m){
+  const L = m.formLang, O = other(L), out = {}, need = {}; const kept = new Set(); let untr = false;
+  for (const k of BI) { const v = (m.f[k] || '').trim(); const b = m.base[k] || null; const bv = b ? (b[L] || b[O] || '') : '';
+    if (v === bv) { out[k] = b; kept.add(k); } else if (!v) out[k] = null; else { out[k] = {[L]:v}; need[k] = v; } }
+  if (Object.keys(need).length) { const tr = await translate(need, L, O);
+    for (const k in need) { if (tr && typeof tr[k] === 'string' && tr[k].trim()) out[k][O] = tr[k].trim(); else untr = true; } }
+  let rc = [...m.f.rootCause];
+  if (rc.includes('__new') && m.newCat) { const id = newId('c'); await putCfg('categories', [...clone(cats()), {id, zh:m.newCat.zh, en:m.newCat.en, active:true}]); rc = rc.map(x => x === '__new' ? id : x); }
+  out.rootCause = rc.filter(x => catById(x));
+  const ids = [...m.f.systems];
+  if (m.f.newSystems.length) { const list = clone(systems()); const fresh = []; let added = false;
+    for (const n of m.f.newSystems) { let ex = sysFind(list, n);
+      if (!ex) { ex = {id:newId('s'), name:n, active:true}; list.push(ex); fresh.push(ex); added = true; } if (!ids.includes(ex.id)) ids.push(ex.id); }
+    if (added) { await biNames(fresh); await putCfg('systems', list); } }
+  out.systems = ids;
+  const cids = [...m.f.customers];
+  if (m.f.newCustomers.length) { const list = clone(customers()); let added = false;
+    for (const n of m.f.newCustomers) { let ex = list.find(s => s.name.toLowerCase() === n.toLowerCase());
+      if (!ex) { ex = {id:newId('k'), name:n, active:true}; list.push(ex); added = true; } if (!cids.includes(ex.id)) cids.push(ex.id); }
+    if (added) await putCfg('customers', list); }
+  out.customers = cids; out.severity = m.f.severity || null; out.frequency = m.f.frequency || null;
+  return {out, kept, untr};
+}
+async function saveDraft(){
+  const d = S.draft; if (!d.f.title.trim()) { toast(t('need_title')); const el = document.getElementById('m-title'); if (el) el.focus(); return; }
+  S.saving = true; render();
+  try {
+    const {out, kept, untr} = await collect(d); const num = await nextNum(); const id = newId('i'); const now = new Date().toISOString();
+    const ai = [...d.ai].filter(k => BI.includes(k) ? kept.has(k) : (k === 'systems' || k === 'customers' ? true : d.aiVals[k] === (k === 'rootCause' ? JSON.stringify(d.f.rootCause) : d.f[k])));
+    await putDoc('issues', id, {num, code:'RM-' + String(num).padStart(4, '0'), status:'new', original:d.raw.trim(), srcLang:d.srcLang, ...out, aiFields:ai,
+      createdBy:S.me.id, createdAt:now, updatedBy:S.me.id, updatedAt:now});
+    await putDoc('history', newId('h'), {issue:id, by:S.me.id, at:now, type:'created'});
+    ls.del('draftRaw'); S.draft = null; S.saving = false; toast(untr ? t('saved_untr') : t('saved')); go('issue-' + id);
+  } catch (e) { S.saving = false; toast(t('save_fail')); render(); }
+}
+function startEdit(id){ const d = col.issues.get(id); if (!d) return; const L = S.lang, O = other(L); const f = blankF(); const base = {};
+  for (const k of BI) { if (d[k]) { base[k] = clone(d[k]); f[k] = d[k][L] || d[k][O] || ''; } }
+  f.rootCause = realCauses(d); f.systems = [...(d.systems || [])]; f.customers = [...(d.customers || [])]; f.severity = d.severity || ''; f.frequency = d.frequency || '';
+  S.edit = {id, base, f, ai:new Set(d.aiFields || []), aiVals:{}, suggest:null, newCat:null, formLang:L}; render(); }
+const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+async function saveEdit(){
+  const m = S.edit; const old = col.issues.get(m.id); if (!old) return;
+  if (!m.f.title.trim()) { toast(t('need_title')); return; }
+  S.saving = true; render();
+  try {
+    const {out, untr} = await collect(m); const changes = [];
+    for (const k of [...BI, 'rootCause', 'systems', 'customers', 'severity', 'frequency']) { const a = k === 'rootCause' ? realCauses(old) : k === 'customers' ? (old.customers || []) : old[k];
+      if (!same(a, out[k])) changes.push({k, from:a ?? null, to:out[k] ?? null}); }
+    if (changes.length) { const now = new Date().toISOString(); const ck = changes.map(c => c.k);
+      await putDoc('issues', m.id, {...clone(old), ...out, aiFields:(old.aiFields || []).filter(k => !ck.includes(k)), updatedBy:S.me.id, updatedAt:now});
+      await putDoc('history', newId('h'), {issue:m.id, by:S.me.id, at:now, type:'edit', changes}); }
+    S.edit = null; S.saving = false; toast(untr ? t('saved_untr') : t('saved')); render();
+  } catch (e) { S.saving = false; toast(t('save_fail')); render(); }
+}
+async function setStatus(id, st){ const old = col.issues.get(id); if (!old || old.status === st || !STATUSES.includes(st)) return; const now = new Date().toISOString();
+  try { await putDoc('issues', id, {...clone(old), status:st, updatedBy:S.me.id, updatedAt:now});
+    await putDoc('history', newId('h'), {issue:id, by:S.me.id, at:now, type:'edit', changes:[{k:'status', from:old.status || 'new', to:st}]}); toast(t('saved')); }
+  catch (e) { toast(t('save_fail')); } render(); }
+async function postComment(id){ const text = S.cmt.trim(); if (!text || S.posting) return; S.posting = true; render();
+  try { const L = hasCJK(text) ? 'zh' : 'en', O = other(L); const body = {[L]:text}; const tr = await translate({text}, L, O);
+    if (tr && typeof tr.text === 'string' && tr.text.trim()) body[O] = tr.text.trim();
+    await putDoc('comments', newId('m'), {issue:id, text:body, lang:L, by:S.me.id, at:new Date().toISOString()}); S.cmt = ''; }
+  catch (e) { toast(t('save_fail')); } S.posting = false; render(); }
+/* Issue numbers are permanent: a deleted number is never reused or shifted. */
+async function delIssue(id){ try { for (const c of ['comments','history']) for (const [k, d] of [...col[c]]) if (d.issue === id) await delDoc(c, k);
+    await delDoc('issues', id); toast(t('deleted')); S.confirmDel = false; go('issues'); } catch (e) { toast(t('save_fail')); } }
+
+/* ---------- views ---------- */
+const pillCause = id => '<span class="pill ' + (id === 'uncat' ? 'uncat' : 'cause') + '" title="' + esc(catDesc(id)) + '">' + esc(catName(id)) + '</span>';
+const pillStatus = st => { const s = STATUSES.includes(st) ? st : 'new'; return '<span class="pill st st-' + s + '">' + esc(t('st_' + s)) + '</span>'; };
+const opt = (v, label, cur) => '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(label) + '</option>';
+const dis = () => S.canWrite ? '' : ' disabled';
+
+function renderBar(){
+  const r = S.route.name; const nav = (h, k, on) => '<a href="#' + h + '"' + (on ? ' aria-current="page"' : '') + '>' + esc(t(k)) + '</a>';
+  document.getElementById('bar').innerHTML =
+    '<a class="brand" href="#issues"><img src="data:image/png;base64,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" alt="MOOV" width="78" height="26">RootMap</a>' +
+    '<nav class="nav">' + nav('issues', 'nav_issues', r === 'issues' || r === 'issue') + nav('causes', 'nav_causes', r === 'causes') + nav('config', 'nav_config', r === 'config') + '</nav>' +
+    '<div class="bar-right"><div class="lang" role="group" aria-label="Language">' +
+    '<button type="button" data-act="lang" data-v="zh" class="' + (S.lang === 'zh' ? 'on' : '') + '">中</button>' +
+    '<button type="button" data-act="lang" data-v="en" class="' + (S.lang === 'en' ? 'on' : '') + '">EN</button></div>' +
+    (S.canWrite ? '<a class="btn accent" href="#new">+ ' + esc(t('new_issue')) + '</a>' : '') + '</div>';
+}
+function banners(){ let h = '';
+  if (S.mode === 'memory') h += '<div class="note warn">' + esc(t('b_memory')) + '</div>';
+  if (S.dbErr) h += '<div class="note crit">' + esc(t('b_dberr')) + '</div>'; else if (S.slow) h += '<div class="note warn">' + esc(t('b_slow')) + '</div>';
+  if (!S.canWrite) h += '<div class="note">' + esc(t('b_readonly')) + '</div>';
+  return h; }
+
+function filtered(all){ const f = S.f, q = f.q.trim().toLowerCase();
+  return all.filter(d => (!f.cause || causesOf(d).includes(f.cause)) && (!f.status || (d.status || 'new') === f.status) && (!f.customer || (d.customers || []).includes(f.customer)) && (!f.author || d.createdBy === f.author) &&
+    (!f.system || (f.system === '__none' ? !(d.systems || []).length : (d.systems || []).includes(f.system))) &&
+    (!q || [d.code, d.title && d.title.zh, d.title && d.title.en, d.description && d.description.zh, d.description && d.description.en, d.original].some(x => x && String(x).toLowerCase().includes(q)))); }
+function listBody(){
+  const all = issuesArr();
+  if (!all.length) return '<div class="empty"><b>' + esc(t('empty_t')) + '</b>' + esc(t('empty_d')) + (S.canWrite ? '<br><a class="btn accent" href="#new">+ ' + esc(t('new_issue')) + '</a>' : '') + '</div>';
+  const rows = filtered(all); const sub = document.getElementById('list-sub');
+  if (sub) sub.textContent = rows.length === all.length ? t('issues_sub', all.length) : t('issues_sub_f', rows.length, all.length);
+  if (!rows.length) return '<div class="empty">' + esc(t('empty_f')) + '</div>';
+  const nc = {}; col.comments.forEach(c => { nc[c.issue] = (nc[c.issue] || 0) + 1; });
+  return '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + esc(t('c_code')) + '</th><th>' + esc(t('c_title')) + '</th><th>' + esc(t('c_customers')) + '</th><th>' + esc(t('c_systems')) + '</th><th>' + esc(t('c_cause')) + '</th><th>' + esc(t('c_by')) + '</th><th>' + esc(t('c_date')) + '</th><th>' + esc(t('c_status')) + '</th></tr></thead><tbody>' +
+    rows.map(d => '<tr data-act="open" data-id="' + esc(d.id) + '"><td class="mono">' + esc(d.code || '') + '</td>' +
+      '<td><a class="ttl" href="#issue-' + esc(d.id) + '">' + esc(bt(d.title) || '—') + '</a>' + (nc[d.id] ? ' <span class="muted" title="' + esc(t('comments')) + '">· ' + nc[d.id] + ' ' + esc(t('comments')) + '</span>' : '') + '</td>' +
+      '<td><div class="chips">' + (d.customers || []).map(c => '<span class="pill cust">' + esc(custName(c)) + '</span>').join('') + '</div></td>' +
+      '<td><div class="chips">' + (d.systems || []).map(s => '<span class="pill sys">' + esc(sysName(s)) + '</span>').join('') + '</div></td>' +
+      '<td><div class="chips">' + causesOf(d).map(pillCause).join('') + '</div></td>' +
+      '<td>' + esc(nameOf(d.createdBy)) + '</td><td class="muted" style="white-space:nowrap">' + esc(fmtDate(d.createdAt)) + '</td><td>' + pillStatus(d.status) + '</td></tr>').join('') +
+    '</tbody></table></div>';
+}
+function viewIssues(){
+  if (S.mode === 'loading') return '<div class="panel empty"><span class="spin"></span> ' + esc(t('loading')) + '</div>';
+  const all = issuesArr(), f = S.f; const authors = [...new Set(all.map(d => d.createdBy).filter(Boolean))];
+  const usedSys = systems().filter(s => all.some(d => (d.systems || []).includes(s.id)));
+  const usedCust = customers().filter(s => all.some(d => (d.customers || []).includes(s.id)));
+  const any = f.q || f.cause || f.system || f.customer || f.status || f.author;
+  return '<div class="head"><div><h1>' + esc(t('issues_h')) + '</h1><p id="list-sub">' + esc(any ? t('issues_sub_f', filtered(all).length, all.length) : t('issues_sub', all.length)) + '</p></div></div>' +
+    '<div class="panel">' + (all.length ? '<div class="filters">' +
+      '<input class="in q" id="f-q" type="search" placeholder="' + esc(t('f_q')) + '" value="' + esc(f.q) + '" aria-label="' + esc(t('f_q')) + '">' +
+      '<select class="sel" id="f-cause" data-f="cause" aria-label="' + esc(t('c_cause')) + '">' + opt('', t('f_cause'), f.cause) + cats().concat([{id:'uncat'}]).filter(c => all.some(d => causesOf(d).includes(c.id))).map(c => opt(c.id, catName(c.id), f.cause)).join('') + '</select>' +
+      '<select class="sel" id="f-system" data-f="system" aria-label="' + esc(t('c_systems')) + '">' + opt('', t('f_system'), f.system) + usedSys.map(s => opt(s.id, sysLabel(s), f.system)).join('') + opt('__none', t('nosys'), f.system) + '</select>' +
+      '<select class="sel" id="f-customer" data-f="customer" aria-label="' + esc(t('c_customers')) + '">' + opt('', t('f_customer'), f.customer) + usedCust.map(s => opt(s.id, s.name, f.customer)).join('') + '</select>' +
+      '<select class="sel" id="f-status" data-f="status" aria-label="' + esc(t('c_status')) + '">' + opt('', t('f_status'), f.status) + STATUSES.map(s => opt(s, t('st_' + s), f.status)).join('') + '</select>' +
+      '<select class="sel" id="f-author" data-f="author" aria-label="' + esc(t('c_by')) + '">' + opt('', t('f_author'), f.author) + authors.map(a => opt(a, nameOf(a), f.author)).join('') + '</select>' +
+      '<button type="button" class="btn" data-act="clearf"' + (any ? '' : ' disabled') + '>' + esc(t('f_clear')) + '</button></div>' : '') +
+    '<div id="list-body">' + listBody() + '</div></div>';
+}
+
+function aiTag(m, k){ return m.ai.has(k) ? ' <span class="tag" title="' + esc(t('ai_tag_t')) + '">' + esc(t('ai_tag')) + '</span>' : ''; }
+const catOn = (id, cur) => id === 'uncat' ? !cur.length : cur.includes(id);
+const catOpt = (id, name, desc, cur) => '<button type="button" role="checkbox" class="catopt' + (catOn(id, cur) ? ' on' : '') + (id === 'uncat' ? ' un' : '') + '" aria-checked="' + catOn(id, cur) + '" data-act="pickcat" data-id="' + esc(id) + '"><b>' + esc(name) + '</b>' + (desc ? '<span>' + esc(desc) + '</span>' : '') + '</button>';
+function formHTML(m){
+  const f = m.f; const optLbl = ' <span class="opt">' + esc(t('optional')) + '</span>';
+  const txt = (k, rows, full, optional, hint) => '<div class="fld' + (full ? ' full' : '') + '"><label for="m-' + k + '">' + esc(t('l_' + k)) + (optional ? optLbl : '') + aiTag(m, k) + '</label>' +
+    (rows ? '<textarea class="ta" id="m-' + k + '" data-bind="' + k + '" rows="' + rows + '">' + esc(f[k]) + '</textarea>' : '<input class="in" id="m-' + k + '" data-bind="' + k + '" value="' + esc(f[k]) + '">') +
+    (hint ? '<span class="hint">' + esc(hint) + '</span>' : '') + '</div>';
+  const active = cats().filter(c => c.active !== false || f.rootCause.includes(c.id));
+  const sysAll = systems().filter(s => s.active !== false || f.systems.includes(s.id));
+  const custAll = customers().filter(s => s.active !== false || f.customers.includes(s.id));
+  return '<div class="form">' + txt('title', 0, true) + txt('description', 5, true) +
+    '<div class="fld"><span class="lbl">' + esc(t('l_customers')) + optLbl + aiTag(m, 'customers') + '</span><div class="syspick">' +
+      custAll.map(s => '<button type="button" class="chipbtn' + (f.customers.includes(s.id) ? ' on' : '') + '" data-act="togcust" data-id="' + esc(s.id) + '" aria-pressed="' + f.customers.includes(s.id) + '">' + esc(s.name) + '</button>').join('') +
+      f.newCustomers.map(n => '<button type="button" class="chipbtn on" data-act="rmnewcust" data-name="' + esc(n) + '" title="' + esc(t('sys_new')) + '">' + esc(n) + ' · ' + esc(t('sys_new')) + ' ×</button>').join('') + '</div>' +
+      '<div class="row"><input class="in grow" id="cust-add" placeholder="' + esc(t('cust_add_ph')) + '" aria-label="' + esc(t('cust_add_ph')) + '"><button type="button" class="btn small" data-act="addcust">' + esc(t('add')) + '</button></div></div>' +
+    '<div class="fld"><span class="lbl">' + esc(t('l_systems')) + aiTag(m, 'systems') + '</span><div class="syspick">' +
+      sysAll.map(s => '<button type="button" class="chipbtn' + (f.systems.includes(s.id) ? ' on' : '') + '" data-act="togsys" data-id="' + esc(s.id) + '" aria-pressed="' + f.systems.includes(s.id) + '">' + esc(sysLabel(s)) + '</button>').join('') +
+      f.newSystems.map(n => '<button type="button" class="chipbtn on" data-act="rmnewsys" data-name="' + esc(n) + '" title="' + esc(t('sys_new')) + '">' + esc(n) + ' · ' + esc(t('sys_new')) + ' ×</button>').join('') +
+      (!sysAll.length && !f.newSystems.length ? '<span class="hint">' + esc(t('sys_none')) + '</span>' : '') + '</div>' +
+      '<div class="row"><input class="in grow" id="sys-add" placeholder="' + esc(t('sys_add_ph')) + '" aria-label="' + esc(t('sys_add_ph')) + '"><button type="button" class="btn small" data-act="addsys">' + esc(t('add')) + '</button></div></div>' +
+    '<div class="fld full"><span class="lbl">' + esc(t('l_rootCause')) + ' <span class="opt">' + esc(t('multi')) + '</span>' + aiTag(m, 'rootCause') + '</span><div class="catpick" role="group" aria-label="' + esc(t('l_rootCause')) + '">' +
+      active.map(c => catOpt(c.id, catName(c.id), catDesc(c.id), f.rootCause)).join('') + (m.newCat ? catOpt('__new', t('cat_new_opt', m.newCat[S.lang] || m.newCat.zh), t('cat_new_d'), f.rootCause) : '') +
+      catOpt('uncat', t('uncat'), t('uncat_d'), f.rootCause) + '</div>' +
+      (m.suggest && !m.newCat ? '<span class="hint">' + esc(t('cat_suggest', m.suggest[S.lang] || m.suggest.zh)) + ' <button type="button" class="btn link" data-act="usecat">' + esc(t('cat_use')) + '</button></span>' : '') + '</div>' +
+    txt('causeNote', 3, true, true, t('h_causeNote')) + txt('solutionIdea', 3, true, true) +
+    '<div class="sub">' + esc(t('more_fields')) + '</div>' +
+    '<div class="fld"><label for="m-severity">' + esc(t('l_severity')) + aiTag(m, 'severity') + '</label><select class="sel" id="m-severity" data-bind="severity">' + opt('', t('not_set'), f.severity) + SEVS.map(s => opt(s, t('sev_' + s), f.severity)).join('') + '</select></div>' +
+    '<div class="fld"><label for="m-frequency">' + esc(t('l_frequency')) + aiTag(m, 'frequency') + '</label><select class="sel" id="m-frequency" data-bind="frequency">' + opt('', t('not_set'), f.frequency) + FREQS.map(s => opt(s, t('fr_' + s), f.frequency)).join('') + '</select></div>' +
+    txt('departments', 0, false, false) + txt('workaround', 0, false, false) + '</div>';
+}
+function viewNew(){
+  if (!S.draft) startDraft(); const d = S.draft;
+  if (d.step === 1) return '<div class="head"><div><h1>' + esc(t('new_h')) + '</h1><p>' + esc(t('new_sub1')) + '</p></div></div>' +
+    '<div class="panel panel-pad" style="display:flex;flex-direction:column;gap:12px">' +
+    '<textarea class="ta" id="new-raw" rows="11" placeholder="' + esc(t('new_ph')) + '" aria-label="' + esc(t('l_description')) + '"' + (d.busy ? ' disabled' : '') + '>' + esc(d.raw) + '</textarea>' +
+    (d.err ? '<div class="note warn">' + esc(d.err) + '</div>' : (!aiReady() ? '<div class="note">' + esc(t('ai_none')) + '</div>' : '')) +
+    (d.busy ? '<div class="row"><span class="spin"></span><span class="grow">' + esc(t('ai_busy')) + '</span><button type="button" class="btn" data-act="aistop">' + esc(t('ai_stop')) + '</button></div>'
+      : '<div class="row end"><button type="button" class="btn" data-act="manual">' + esc(t('ai_skip')) + '</button>' + (aiReady() ? '<button type="button" class="btn primary" data-act="airun">' + esc(t('ai_run')) + '</button>' : '') + '</div>') + '</div>';
+  return '<div class="head"><div><h1>' + esc(t('new_h')) + '</h1><p>' + esc(t('step2_sub')) + '</p></div></div>' +
+    '<div class="cols"><div class="panel panel-pad" style="display:flex;flex-direction:column;gap:10px"><h2>' + esc(t('orig')) + '</h2><div class="orig">' + esc(d.raw) + '</div>' +
+    '<div><button type="button" class="btn link" data-act="backraw">' + esc(t('back_edit')) + '</button></div></div>' +
+    '<div class="panel panel-pad" style="display:flex;flex-direction:column;gap:16px">' + formHTML(d) +
+    '<div class="row end"><a class="btn" href="#issues">' + esc(t('cancel')) + '</a><button type="button" class="btn primary" data-act="savedraft"' + (S.saving ? ' disabled' : '') + '>' + esc(S.saving ? t('saving') : t('save')) + '</button></div></div></div>';
+}
+
+function fmtVal(k, v){ if (v == null || v === '' || (Array.isArray(v) && !v.length)) return '—';
+  if (BI.includes(k)) { const s = bt(v); return s.length > 90 ? s.slice(0, 90) + '…' : s; }
+  if (k === 'rootCause') return (Array.isArray(v) ? v : [v]).map(catName).join(', '); if (k === 'systems') return v.map(sysName).join(', '); if (k === 'customers') return v.map(custName).join(', ');
+  if (k === 'status') return t('st_' + v); if (k === 'severity') return t('sev_' + v); if (k === 'frequency') return t('fr_' + v); return String(v); }
+function viewIssue(){
+  const id = S.route.id, d = col.issues.get(id);
+  if (S.mode === 'loading') return '<div class="panel empty"><span class="spin"></span> ' + esc(t('loading')) + '</div>';
+  if (!d) return '<div><a href="#issues">' + esc(t('back_list')) + '</a></div><div class="panel empty">' + esc(t('not_found')) + '</div>';
+  const ai = new Set(d.aiFields || []); const tagA = k => ai.has(k) ? ' <span class="tag" title="' + esc(t('ai_tag_t')) + '">' + esc(t('ai_tag')) + '</span>' : '';
+  const row = (k, html) => '<dt>' + esc(t('l_' + k)) + tagA(k) + '</dt><dd>' + html + '</dd>';
+  const bi = k => d[k] ? esc(bt(d[k])) + (isFb(d[k]) ? ' <span class="tag grey">' + esc(t('untr')) + '</span>' : '') : '<span class="muted">—</span>';
+  const editing = S.edit && S.edit.id === id;
+  const cm = [...col.comments].map(([cid, c]) => ({cid, ...c})).filter(c => c.issue === id).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  const hs = [...col.history].map(([hid, h]) => ({hid, ...h})).filter(h => h.issue === id).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  const fields = editing
+    ? formHTML(S.edit) + '<div class="row end"><button type="button" class="btn" data-act="canceledit">' + esc(t('cancel')) + '</button><button type="button" class="btn primary" data-act="saveedit"' + (S.saving ? ' disabled' : '') + '>' + esc(S.saving ? t('saving') : t('save')) + '</button></div>'
+    : '<dl class="dl">' + row('description', bi('description')) +
+      row('customers', (d.customers || []).length ? '<span class="chips">' + d.customers.map(c => '<span class="pill cust">' + esc(custName(c)) + '</span>').join('') + '</span>' : '<span class="muted">—</span>') +
+      row('systems', (d.systems || []).length ? '<span class="chips">' + d.systems.map(s => '<span class="pill sys">' + esc(sysName(s)) + '</span>').join('') + '</span>' : '<span class="muted">—</span>') +
+      row('rootCause', causesOf(d).map(c => '<div class="rcrow">' + pillCause(c) + ' <span class="muted" style="font-size:12.5px">' + esc(catDesc(c)) + '</span></div>').join('')) + row('causeNote', bi('causeNote')) +
+      row('solutionIdea', bi('solutionIdea')) + row('severity', d.severity ? esc(t('sev_' + d.severity)) : '<span class="muted">—</span>') + row('frequency', d.frequency ? esc(t('fr_' + d.frequency)) : '<span class="muted">—</span>') +
+      row('departments', bi('departments')) + row('workaround', bi('workaround')) + '</dl>';
+  return '<div><a href="#issues">' + esc(t('back_list')) + '</a></div>' +
+    '<div class="head"><div style="min-width:0"><div class="mono muted">' + esc(d.code || '') + '</div><h1>' + esc(bt(d.title) || '—') + (isFb(d.title) ? ' <span class="tag grey">' + esc(t('untr')) + '</span>' : '') + '</h1>' +
+      '<p>' + esc(t('reported', nameOf(d.createdBy), fmtDate(d.createdAt))) + (d.updatedAt && d.updatedAt !== d.createdAt ? ' · ' + esc(t('updated', nameOf(d.updatedBy), fmtDate(d.updatedAt, true))) : '') + '</p></div>' +
+      '<div class="row">' + (S.canWrite ? '<label class="muted" for="d-status">' + esc(t('l_status')) + '</label><select class="sel" id="d-status" style="width:auto">' + STATUSES.map(s => opt(s, t('st_' + s), d.status || 'new')).join('') + '</select>' : pillStatus(d.status)) +
+      (S.canWrite && !editing ? '<button type="button" class="btn" data-act="edit">' + esc(t('edit')) + '</button>' : '') + '</div></div>' +
+    '<div class="panel panel-pad" style="display:flex;flex-direction:column;gap:16px">' + fields + '</div>' +
+    (d.original ? '<div class="panel panel-pad" style="display:flex;flex-direction:column;gap:10px"><h2>' + esc(t('orig')) + '</h2><div class="orig">' + esc(d.original) + '</div></div>' : '') +
+    '<div class="cols"><div class="panel panel-pad"><h2>' + esc(t('comments')) + (cm.length ? ' · ' + cm.length : '') + '</h2>' +
+      (cm.length ? cm.map(c => { const tx = c.text || {}; const hasTr = c.lang && c.lang !== S.lang && tx[S.lang]; const showO = S.showOrig.has(c.cid);
+        const body = hasTr && !showO ? tx[S.lang] : (tx[c.lang] || tx[S.lang] || tx[other(S.lang)] || '');
+        return '<div class="cmt"><div class="cmt-meta"><b>' + esc(nameOf(c.by)) + '</b><span>' + esc(fmtDate(c.at, true)) + '</span>' +
+          (hasTr ? '<span class="tag grey">' + esc(showO ? t('orig') : t('cmt_tr')) + '</span><button type="button" class="btn link" data-act="togorig" data-id="' + esc(c.cid) + '">' + esc(showO ? t('cmt_trv') : t('cmt_orig')) + '</button>'
+            : (c.lang && c.lang !== S.lang ? '<span class="tag grey">' + esc(t('untr')) + '</span>' : '')) + '</div><div class="cmt-body">' + esc(body) + '</div></div>'; }).join('')
+        : '<p class="muted">' + esc(t('cmt_none')) + '</p>') +
+      (S.canWrite ? '<div style="display:flex;flex-direction:column;gap:8px;margin-top:10px"><textarea class="ta" id="c-text" rows="3" placeholder="' + esc(t('cmt_ph')) + '" aria-label="' + esc(t('comments')) + '"' + (S.posting ? ' disabled' : '') + '>' + esc(S.cmt) + '</textarea>' +
+        '<div class="row end"><button type="button" class="btn primary" data-act="postcmt"' + (S.posting ? ' disabled' : '') + '>' + esc(S.posting ? t('saving') : t('cmt_post')) + '</button></div></div>' : '') + '</div>' +
+    '<div class="panel panel-pad" style="display:flex;flex-direction:column;gap:12px"><h2>' + esc(t('history')) + '</h2><ul class="hist">' +
+      hs.map(h => '<li><div><b>' + esc(nameOf(h.by)) + '</b> <span class="muted">' + esc(fmtDate(h.at, true)) + '</span></div>' +
+        (h.type === 'created' ? '<div class="chg">' + esc(t('h_created')) + '</div>' : (h.changes || []).map(c => '<div class="chg">' + esc(t('h_changed')) + ' <b>' + esc(t('l_' + c.k)) + '</b>: <del>' + esc(fmtVal(c.k, c.from)) + '</del> → ' + esc(fmtVal(c.k, c.to)) + '</div>').join('')) + '</li>').join('') + '</ul></div></div>' +
+    (S.canWrite ? '<div class="row end">' + (S.confirmDel ? '<span class="grow" style="color:var(--crit)">' + esc(t('del_q')) + '</span><button type="button" class="btn" data-act="delno">' + esc(t('cancel')) + '</button><button type="button" class="btn danger" data-act="delyes">' + esc(t('del_yes')) + '</button>'
+      : '<button type="button" class="btn link" style="color:var(--ink-3)" data-act="delask">' + esc(t('del')) + '</button>') + '</div>' : '');
+}
+
+function viewCauses(){
+  if (S.mode === 'loading') return '<div class="panel empty"><span class="spin"></span> ' + esc(t('loading')) + '</div>';
+  const all = issuesArr(); const groups = {}; all.forEach(d => causesOf(d).forEach(c => { (groups[c] = groups[c] || []).push(d); }));
+  const sysCount = {}; let none = 0; all.forEach(d => { const ss = d.systems || []; if (!ss.length) none++; ss.forEach(s => { sysCount[s] = (sysCount[s] || 0) + 1; }); });
+  const order = cats().filter(c => c.active !== false || groups[c.id]).map(c => c.id).sort((a, b) => (groups[b] || []).length - (groups[a] || []).length);
+  const head = '<div class="head"><div><h1>' + esc(t('causes_h')) + '</h1><p>' + esc(t('causes_sub', all.length, (groups.uncat || []).length, Object.keys(sysCount).length)) + '</p></div>' +
+    '<div class="seg" role="group"><button type="button" data-act="cmode" data-v="map" class="' + (S.causeMode === 'map' ? 'on' : '') + '">' + esc(t('m_map')) + '</button><button type="button" data-act="cmode" data-v="cards" class="' + (S.causeMode === 'cards' ? 'on' : '') + '">' + esc(t('m_cards')) + '</button><button type="button" data-act="cmode" data-v="charts" class="' + (S.causeMode === 'charts' ? 'on' : '') + '">' + esc(t('m_charts')) + '</button></div></div>';
+  if (!all.length) return head + '<div class="panel empty"><b>' + esc(t('empty_t')) + '</b>' + esc(t('causes_empty')) + '</div>';
+  const ids = (groups.uncat ? ['uncat'] : []).concat(order);
+  if (S.causeMode === 'cards') return head + '<div class="cards">' + ids.map(id => { const g = groups[id] || [];
+    return '<section class="ccard' + (id === 'uncat' ? ' attn' : '') + (g.length ? '' : ' zero') + '"><div class="ccard-h"><h2>' + esc(catName(id)) + '</h2><span class="ccard-n">' + g.length + '</span></div><p class="cdesc">' + esc(catDesc(id)) + '</p>' +
+      (g.length ? '<ul>' + g.slice(0, 6).map(d => '<li><span class="mono muted">' + esc(d.code || '') + '</span><a href="#issue-' + esc(d.id) + '">' + esc(bt(d.title) || '—') + '</a></li>').join('') + '</ul>' +
+        (g.length > 6 ? '<button type="button" class="btn link" data-act="tocause" data-id="' + esc(id) + '">' + esc(t('more', g.length - 6)) + '</button>' : '')
+        : '<span class="muted">' + esc(t('none_yet')) + '</span>') + '</section>'; }).join('') + '</div>';
+  const withIssues = ids.filter(id => groups[id]); const maxC = Math.max(...withIssues.map(id => groups[id].length));
+  const sysIds = Object.keys(sysCount).sort((a, b) => sysCount[b] - sysCount[a]); const maxS = Math.max(1, ...sysIds.map(s => sysCount[s]), none);
+  const bar = (act, id, label, n, max, attn) => '<button type="button" class="brow" data-act="' + act + '" data-id="' + esc(id) + '" title="' + esc(label + ': ' + t('n_issues', n)) + '"><span class="blab">' + esc(label) + '</span><span class="btrack"><span class="bfill' + (attn ? ' attn' : '') + '" style="width:' + (n / max * 100).toFixed(1) + '%"></span></span><span class="bval">' + n + '</span></button>';
+  const colsH = sysIds.concat(none ? ['__none'] : []); let maxCell = 1; const cell = {};
+  all.forEach(d => { const ss = (d.systems || []).length ? d.systems : ['__none']; causesOf(d).forEach(c => ss.forEach(s => { const k = c + '|' + s; cell[k] = (cell[k] || 0) + 1; if (cell[k] > maxCell) maxCell = cell[k]; })); });
+  if (S.causeMode === 'map') { const RH = 46, L = withIssues, R = colsH, H = Math.max(L.length, R.length) * RH;
+    const oL = (H - L.length * RH) / 2, oR = (H - R.length * RH) / 2; const sN = s => s === '__none' ? t('nosys') : sysName(s);
+    const links = L.map((c, i) => R.map((s, j) => { const v = cell[c + '|' + s] || 0; if (!v) return ''; const y1 = oL + i * RH + RH / 2, y2 = oR + j * RH + RH / 2; const lab = catName(c) + ' × ' + sN(s) + ': ' + t('n_issues', v);
+      return '<path class="mlink' + (c === 'uncat' ? ' attn' : '') + '" d="M0 ' + y1 + 'C45 ' + y1 + ' 55 ' + y2 + ' 100 ' + y2 + '" stroke-width="' + (3 + 9 * (v / maxCell)).toFixed(1) + '" tabindex="0" role="button" aria-label="' + esc(lab) +
+        '" data-act="tocell" data-id="' + esc(c) + '" data-sys="' + esc(s) + '"><title>' + esc(lab) + '</title></path>'; }).join('')).join('');
+    const node = (act, id, label, n, side, attn) => '<button type="button" class="mnode ' + side + (attn ? ' attn' : '') + '" data-act="' + act + '" data-id="' + esc(id) + '" title="' + esc(label + ': ' + t('n_issues', n)) + '"><span class="mlab">' + esc(label) + '</span><span class="mcnt">' + n + '</span></button>';
+    return head + '<section class="panel panel-pad chart"><h2>' + esc(t('ch_map')) + '</h2><p>' + esc(t('ch_map_d')) + '</p>' +
+      '<div class="maphead"><span>' + esc(t('c_cause')) + '</span><span>' + esc(t('c_systems')) + '</span></div>' +
+      '<div class="map"><div class="mcol" style="padding-top:' + oL + 'px">' + L.map(c => node('tocause', c, catName(c), groups[c].length, 'l', c === 'uncat')).join('') + '</div>' +
+      '<svg class="mlinks" viewBox="0 0 100 ' + H + '" preserveAspectRatio="none" style="height:' + H + 'px"><defs><linearGradient id="mg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop stop-color="#8090FF"/><stop offset="1" stop-color="#3DE0C8"/></linearGradient></defs>' + links + '</svg>' +
+      '<div class="mcol" style="padding-top:' + oR + 'px">' + R.map(s => node('tosys', s, sN(s), s === '__none' ? none : sysCount[s], 'r', s === '__none')).join('') + '</div></div></section>'; }
+  const heat = '<div class="heat-wrap"><table class="heat"><thead><tr><th></th>' + colsH.map(s => '<th scope="col">' + esc(s === '__none' ? t('nosys') : sysName(s)) + '</th>').join('') + '</tr></thead><tbody>' +
+    withIssues.map(c => '<tr><th scope="row">' + esc(catName(c)) + '</th>' + colsH.map(s => { const v = cell[c + '|' + s] || 0; if (!v) return '<td>·</td>'; const p = Math.round(18 + 72 * (v / maxCell));
+      return '<td class="has" tabindex="0" role="button" data-act="tocell" data-id="' + esc(c) + '" data-sys="' + esc(s) + '" title="' + esc(catName(c) + ' × ' + (s === '__none' ? t('nosys') : sysName(s)) + ': ' + t('n_issues', v)) +
+        '" style="background:color-mix(in srgb,var(--primary) ' + p + '%,var(--surface));color:' + (p > 52 ? 'var(--primary-ink)' : 'var(--ink)') + '">' + v + '</td>'; }).join('') + '</tr>').join('') + '</tbody></table></div>';
+  return head + '<div class="charts"><section class="panel panel-pad chart"><h2>' + esc(t('ch_cause')) + '</h2><p>' + esc(t('ch_cause_d')) + '</p><div class="bars">' +
+      withIssues.map(id => bar('tocause', id, catName(id), groups[id].length, maxC, id === 'uncat')).join('') + '</div></section>' +
+    '<section class="panel panel-pad chart"><h2>' + esc(t('ch_sys')) + '</h2><p>' + esc(t('ch_sys_d')) + '</p><div class="bars">' +
+      sysIds.map(s => bar('tosys', s, sysName(s), sysCount[s], maxS)).join('') + (none ? bar('tosys', '__none', t('nosys'), none, maxS, true) : '') + '</div></section>' +
+    '<section class="panel panel-pad chart full"><h2>' + esc(t('ch_heat')) + '</h2><p>' + esc(t('ch_heat_d')) + '</p>' + heat + '</section></div>';
+}
+
+function viewConfig(){
+  if (S.mode === 'loading') return '<div class="panel empty"><span class="spin"></span> ' + esc(t('loading')) + '</div>';
+  const cc = {}, sc = {}, kc = {}; col.issues.forEach(d => { (d.customers || []).forEach(c => { kc[c] = (kc[c] || 0) + 1; }); causesOf(d).forEach(c => { cc[c] = (cc[c] || 0) + 1; }); (d.systems || []).forEach(s => { sc[s] = (sc[s] || 0) + 1; }); });
+  return '<div class="head"><div><h1>' + esc(t('cfg_h')) + '</h1><p>' + esc(t('cfg_sub')) + '</p></div></div><div class="cfg">' +
+    '<section class="panel panel-pad"><h2>' + esc(t('cfg_cats')) + '</h2><p class="muted" style="margin:0 0 8px;font-size:12.5px">' + esc(t('cfg_cats_d')) + '</p>' +
+      cats().map(c => '<div class="crow' + (c.active === false ? ' off' : '') + '"><input class="in" id="cat-zh-' + esc(c.id) + '" data-cat="' + esc(c.id) + '" data-l="zh" value="' + esc(c.zh) + '" aria-label="' + esc(t('zh_name')) + '"' + dis() + '>' +
+        '<input class="in" id="cat-en-' + esc(c.id) + '" data-cat="' + esc(c.id) + '" data-l="en" value="' + esc(c.en) + '" aria-label="' + esc(t('en_name')) + '"' + dis() + '>' +
+        '<span class="cnt" title="' + esc(t('n_issues', cc[c.id] || 0)) + '">' + (cc[c.id] || 0) + '</span>' +
+        '<button type="button" class="btn small" data-act="togcat" data-id="' + esc(c.id) + '"' + dis() + '>' + esc(c.active === false ? t('on') : t('off')) + '</button></div>' +
+        '<div class="crow2"><input class="in" id="cat-dzh-' + esc(c.id) + '" data-cat="' + esc(c.id) + '" data-l="dzh" value="' + esc(catD(c, 'zh')) + '" placeholder="' + esc(t('cat_dzh')) + '" aria-label="' + esc(t('cat_dzh')) + '"' + dis() + '>' +
+        '<input class="in" id="cat-den-' + esc(c.id) + '" data-cat="' + esc(c.id) + '" data-l="den" value="' + esc(catD(c, 'en')) + '" placeholder="' + esc(t('cat_den')) + '" aria-label="' + esc(t('cat_den')) + '"' + dis() + '></div>').join('') +
+      (S.canWrite ? '<div class="crow addrow"><input class="in" id="cat-new-zh" placeholder="' + esc(t('zh_name')) + '" aria-label="' + esc(t('zh_name')) + '"><input class="in" id="cat-new-en" placeholder="' + esc(t('en_name')) + '" aria-label="' + esc(t('en_name')) + '"><span></span><button type="button" class="btn small primary" data-act="addcat">' + esc(t('add')) + '</button></div>' : '') + '</section>' +
+    '<section class="panel panel-pad"><h2>' + esc(t('cfg_sys')) + '</h2>' + (systems().length ? '' : '<p class="muted">' + esc(t('cfg_sys_empty')) + '</p>') +
+      systems().map(s => '<div class="crow' + (s.active === false ? ' off' : '') + '"><input class="in" id="sys-zh-' + esc(s.id) + '" data-sys="' + esc(s.id) + '" data-l="zh" value="' + esc(s.zh || s.name) + '" aria-label="' + esc(t('zh_name')) + '"' + dis() + '>' +
+        '<input class="in" id="sys-en-' + esc(s.id) + '" data-sys="' + esc(s.id) + '" data-l="en" value="' + esc(s.en || (s.zh ? '' : s.name)) + '" placeholder="' + esc(t('en_name')) + '" aria-label="' + esc(t('en_name')) + '"' + dis() + '>' +
+        '<span class="cnt" title="' + esc(t('n_issues', sc[s.id] || 0)) + '">' + (sc[s.id] || 0) + '</span><button type="button" class="btn small" data-act="togsyscfg" data-id="' + esc(s.id) + '"' + dis() + '>' + esc(s.active === false ? t('on') : t('off')) + '</button></div>').join('') +
+      (S.canWrite ? '<div class="crow sys addrow"><input class="in" id="sys-new" placeholder="' + esc(t('sys_name')) + '" aria-label="' + esc(t('sys_name')) + '"><span></span><button type="button" class="btn small primary" data-act="addsyscfg">' + esc(t('add')) + '</button></div>' : '') + '</section>' +
+    '<section class="panel panel-pad"><h2>' + esc(t('cfg_cust')) + '</h2>' +
+      customers().map(s => '<div class="crow sys' + (s.active === false ? ' off' : '') + '"><input class="in" id="cust-n-' + esc(s.id) + '" data-cust="' + esc(s.id) + '" value="' + esc(s.name) + '" aria-label="' + esc(t('cust_name')) + '"' + dis() + '>' +
+        '<span class="cnt" title="' + esc(t('n_issues', kc[s.id] || 0)) + '">' + (kc[s.id] || 0) + '</span><button type="button" class="btn small" data-act="togcustcfg" data-id="' + esc(s.id) + '"' + dis() + '>' + esc(s.active === false ? t('on') : t('off')) + '</button></div>').join('') +
+      (S.canWrite ? '<div class="crow sys addrow"><input class="in" id="cust-new" placeholder="' + esc(t('cust_name')) + '" aria-label="' + esc(t('cust_name')) + '"><span></span><button type="button" class="btn small primary" data-act="addcustcfg">' + esc(t('add')) + '</button></div>' : '') + '</section></div>';
+}
+
+/* ---------- render ---------- */
+function render(){
+  if (S.composing) { S.pending = true; return; }
+  S.pending = false; const a = document.activeElement; const fid = a && a.id; let ss = null, se = null; try { ss = a.selectionStart; se = a.selectionEnd; } catch (e) {}
+  document.documentElement.lang = S.lang === 'zh' ? 'zh-CN' : 'en';
+  renderBar(); const r = S.route.name;
+  document.getElementById('main').innerHTML = banners() + (r === 'new' ? viewNew() : r === 'issue' ? viewIssue() : r === 'causes' ? viewCauses() : r === 'config' ? viewConfig() : viewIssues());
+  if (fid) { const el = document.getElementById(fid); if (el && el !== document.activeElement) { el.focus({preventScroll:true}); try { if (ss != null && el.setSelectionRange) el.setSelectionRange(ss, se); } catch (e) {} } }
+}
+let raf = 0; function schedule(){ if (raf) return; raf = requestAnimationFrame(() => { raf = 0; render(); }); }
+let toastT = 0; function toast(msg){ const el = document.getElementById('toast'); el.textContent = msg; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 3200); }
+function parseRoute(){ const h = (location.hash || '').replace(/^#/, ''); let r = {name:'issues'};
+  if (h === 'new') r = {name:'new'}; else if (h === 'causes') r = {name:'causes'}; else if (h === 'config') r = {name:'config'}; else if (h.startsWith('issue-')) r = {name:'issue', id:h.slice(6)};
+  if (r.name === 'new' && !S.canWrite) r = {name:'issues'};
+  S.route = r; S.edit = null; S.confirmDel = false; S.cmt = ''; if (r.name === 'new' && !S.draft) startDraft(); render(); window.scrollTo(0, 0); }
+function go(h){ if (location.hash === '#' + h) parseRoute(); else location.hash = h; }
+const model = () => S.route.name === 'new' ? S.draft : S.edit;
+function refreshList(){ const el = document.getElementById('list-body'); if (el) el.innerHTML = listBody(); }
+function setFilter(f){ S.f = Object.assign({q:'', cause:'', system:'', customer:'', status:'', author:''}, f); go('issues'); }
+async function saveCats(list){ try { await putCfg('categories', list); } catch (e) { toast(t('save_fail')); } render(); }
+async function biNames(items){ const by = {zh:{}, en:{}}; items.forEach((s, i) => { const L = hasCJK(s.name) ? 'zh' : 'en'; s[L] = s.name; by[L]['n' + i] = s.name; });
+  for (const L of ['zh','en']) { if (!Object.keys(by[L]).length) continue; const tr = await translate(by[L], L, other(L));
+    items.forEach((s, i) => { const v = tr && tr['n' + i]; if (s[L] && !s[other(L)] && typeof v === 'string' && v.trim()) s[other(L)] = v.trim(); }); } }
+async function saveSys(list){ try { await putCfg('systems', list); } catch (e) { toast(t('save_fail')); } render(); }
+async function saveCust(list){ try { await putCfg('customers', list); } catch (e) { toast(t('save_fail')); } render(); }
+function addSysToModel(){ const m = model(), el = document.getElementById('sys-add'); if (!m || !el) return; const n = el.value.trim(); if (!n) return;
+  const ex = sysFind(systems(), n);
+  if (ex) { if (!m.f.systems.includes(ex.id)) m.f.systems.push(ex.id); } else if (!m.f.newSystems.some(x => x.toLowerCase() === n.toLowerCase())) m.f.newSystems.push(n);
+  el.value = ''; render(); const again = document.getElementById('sys-add'); if (again) again.focus(); }
+
+const ACT = {
+  lang(el){ S.lang = el.dataset.v === 'zh' ? 'zh' : 'en'; ls.set('lang', S.lang); render(); },
+  open(el, e){ if (e.target.closest('a')) return; go('issue-' + el.dataset.id); },
+  clearf(){ S.f = {q:'', cause:'', system:'', customer:'', status:'', author:''}; render(); },
+  airun(){ runAI(); }, manual(){ manual(); }, aistop(){ if (aiCtl) aiCtl.abort(); },
+  backraw(){ S.draft.step = 1; S.draft.err = ''; render(); },
+  savedraft(){ if (!S.saving) saveDraft(); },
+  togsys(el){ const m = model(); if (!m) return; const id = el.dataset.id, i = m.f.systems.indexOf(id); if (i >= 0) m.f.systems.splice(i, 1); else m.f.systems.push(id); m.ai.delete('systems'); render(); },
+  rmnewsys(el){ const m = model(); if (!m) return; m.f.newSystems = m.f.newSystems.filter(n => n !== el.dataset.name); render(); },
+  addsys(){ addSysToModel(); },
+  togcust(el){ const m = model(); if (!m) return; const id = el.dataset.id, i = m.f.customers.indexOf(id); if (i >= 0) m.f.customers.splice(i, 1); else m.f.customers.push(id); m.ai.delete('customers'); render(); },
+  rmnewcust(el){ const m = model(); if (!m) return; m.f.newCustomers = m.f.newCustomers.filter(n => n !== el.dataset.name); render(); },
+  addcust(){ const m = model(), el = document.getElementById('cust-add'); if (!m || !el) return; const n = el.value.trim(); if (!n) return;
+    const ex = customers().find(s => s.name.toLowerCase() === n.toLowerCase());
+    if (ex) { if (!m.f.customers.includes(ex.id)) m.f.customers.push(ex.id); } else if (!m.f.newCustomers.some(x => x.toLowerCase() === n.toLowerCase())) m.f.newCustomers.push(n);
+    el.value = ''; render(); const again = document.getElementById('cust-add'); if (again) again.focus(); },
+  togcustcfg(el){ saveCust(clone(customers()).map(s => s.id === el.dataset.id ? {...s, active:s.active === false} : s)); },
+  addcustcfg(){ const el = document.getElementById('cust-new'), n = el.value.trim(); if (!n || customers().some(s => s.name.toLowerCase() === n.toLowerCase())) return; saveCust([...clone(customers()), {id:newId('k'), name:n, active:true}]); },
+  pickcat(el){ const m = model(); if (!m) return; const id = el.dataset.id; if (id === 'uncat') m.f.rootCause = []; else { const i = m.f.rootCause.indexOf(id); if (i >= 0) m.f.rootCause.splice(i, 1); else m.f.rootCause.push(id); } m.ai.delete('rootCause'); render(); },
+  usecat(){ const m = model(); if (!m || !m.suggest) return; m.newCat = m.suggest; if (!m.f.rootCause.includes('__new')) m.f.rootCause.push('__new'); render(); },
+  edit(){ startEdit(S.route.id); }, canceledit(){ S.edit = null; render(); }, saveedit(){ if (!S.saving) saveEdit(); },
+  postcmt(){ postComment(S.route.id); },
+  togorig(el){ const id = el.dataset.id; if (S.showOrig.has(id)) S.showOrig.delete(id); else S.showOrig.add(id); render(); },
+  delask(){ S.confirmDel = true; render(); }, delno(){ S.confirmDel = false; render(); }, delyes(){ delIssue(S.route.id); },
+  cmode(el){ S.causeMode = ['map','cards','charts'].includes(el.dataset.v) ? el.dataset.v : 'map'; ls.set('causeMode', S.causeMode); render(); },
+  tocause(el){ setFilter({cause:el.dataset.id}); }, tosys(el){ setFilter({system:el.dataset.id}); }, tocell(el){ setFilter({cause:el.dataset.id, system:el.dataset.sys}); },
+  togcat(el){ saveCats(clone(cats()).map(c => c.id === el.dataset.id ? {...c, active:c.active === false} : c)); },
+  togsyscfg(el){ saveSys(clone(systems()).map(s => s.id === el.dataset.id ? {...s, active:s.active === false} : s)); },
+  async addcat(){ const z = document.getElementById('cat-new-zh'), e = document.getElementById('cat-new-en'); let zh = z.value.trim(), en = e.value.trim(); if (!zh && !en) return;
+    if (!zh || !en) { const from = zh ? 'zh' : 'en'; const tr = await translate({name:zh || en}, from, other(from)); const v = tr && typeof tr.name === 'string' && tr.name.trim() ? tr.name.trim() : (zh || en); if (zh) en = v; else zh = v; }
+    saveCats([...clone(cats()), {id:newId('c'), zh, en, active:true}]); },
+  async addsyscfg(){ const el = document.getElementById('sys-new'), n = el.value.trim(); if (!n || sysFind(systems(), n)) return; const it = {id:newId('s'), name:n, active:true}; await biNames([it]); saveSys([...clone(systems()), it]); },
+};
+document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el || el.disabled) return; const fn = ACT[el.dataset.act]; if (fn) fn(el, e); });
+document.addEventListener('input', e => { const el = e.target;
+  if (el.id === 'new-raw') { S.draft.raw = el.value; ls.set('draftRaw', el.value); }
+  else if (el.id === 'c-text') S.cmt = el.value;
+  else if (el.id === 'f-q') { S.f.q = el.value; refreshList(); }
+  else if (el.dataset.bind && el.tagName !== 'SELECT') { const m = model(); if (m) { m.f[el.dataset.bind] = el.value; } } });
+document.addEventListener('change', e => { const el = e.target;
+  if (el.dataset.f) { S.f[el.dataset.f] = el.value; render(); }
+  else if (el.id === 'd-status') setStatus(S.route.id, el.value);
+  else if (el.dataset.bind && el.tagName === 'SELECT') { const m = model(); if (m) { m.f[el.dataset.bind] = el.value; m.ai.delete(el.dataset.bind); render(); } }
+  else if (el.dataset.cat) { const v = el.value.trim(); if (!v) { render(); return; } saveCats(clone(cats()).map(c => c.id === el.dataset.cat ? {...c, [el.dataset.l]:v} : c)); }
+  else if (el.dataset.cust) { const v = el.value.trim(); if (!v) { render(); return; } saveCust(clone(customers()).map(s => s.id === el.dataset.cust ? {...s, name:v} : s)); }
+  else if (el.dataset.sys) { const v = el.value.trim(); if (!v) { render(); return; } saveSys(clone(systems()).map(s => s.id === el.dataset.sys ? {...s, [el.dataset.l === 'en' ? 'en' : 'zh']:v} : s)); } });
+document.addEventListener('keydown', e => { if (e.isComposing) return; const el = e.target;
+  if (e.key === 'Enter' && el.id === 'sys-add') { e.preventDefault(); addSysToModel(); }
+  else if (e.key === 'Enter' && (el.id === 'cat-new-zh' || el.id === 'cat-new-en')) { e.preventDefault(); ACT.addcat(); }
+  else if (e.key === 'Enter' && el.id === 'sys-new') { e.preventDefault(); ACT.addsyscfg(); }
+  else if (e.key === 'Enter' && el.id === 'cust-add') { e.preventDefault(); ACT.addcust(); }
+  else if (e.key === 'Enter' && el.id === 'cust-new') { e.preventDefault(); ACT.addcustcfg(); }
+  else if ((e.key === 'Enter' || e.key === ' ') && el.matches && el.matches('td[data-act],path[data-act]')) { e.preventDefault(); ACT[el.dataset.act](el, e); } });
+document.addEventListener('compositionstart', () => { S.composing = true; });
+document.addEventListener('compositionend', () => { S.composing = false; if (S.pending) schedule(); });
+window.addEventListener('hashchange', parseRoute);
+
+/* ---------- boot ---------- */
+async function boot(){
+  parseRoute();
+  const use = n => (window.claude && typeof window.claude.use === 'function') ? Promise.resolve(window.claude.use(n)).catch(() => null) : Promise.resolve(null);
+  const [d, u, s] = await Promise.all([use('db'), use('user'), use('sample')]);
+  db = d; userApi = u; sampleFn = s;
+  if (userApi) { try { const me = await userApi.me(); S.me = {id:me.id || null, name:me.name || ''}; if (me.id && me.name) S.names[me.id] = me.name;
+    const cw = await userApi.can('data.write'); if (cw === false) S.canWrite = false; } catch (e) {} }
+  if (db) subscribe(); else S.mode = 'memory';
+  parseRoute();
+}
+boot();
+})();
+</script>

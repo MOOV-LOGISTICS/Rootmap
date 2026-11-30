@@ -1,0 +1,52 @@
+{
+  "aiFields": [
+    "title",
+    "description",
+    "solutionIdea",
+    "workaround",
+    "rootCause",
+    "systems",
+    "customers",
+    "severity"
+  ],
+  "causeNote": {
+    "en": "Lidl's booking matrix and smartMOOV use different codes for the same port, and there is no unified data dictionary for code mapping; matching relies on staff memory of the correspondences, which makes data matching more difficult.",
+    "zh": "Lidl的booking matrix与smartMOOV对同一港口使用不同的编码,且缺少统一的数据字典来做代码映射,只能靠人员记忆对应,导致数据匹配难度增加。"
+  },
+  "code": "RM-0001",
+  "createdAt": "2026-11-10T08:42:22.569Z",
+  "createdBy": "u_7Bc2K4tDS9y_UvTcO8_D8g",
+  "customers": [
+    "lidl"
+  ],
+  "departments": null,
+  "description": {
+    "en": "The POL/POD codes in the booking matrix spreadsheet that Lidl sends to the allocation team for regular maintenance do not match the codes recorded in smartMOOV. For example, Ningbo is CNNGB in the booking matrix, while smartMOOV uses a different code for Ningbo. The mapping between the two sets of codes is maintained purely from people's memory, and there is no unified data dictionary to translate between them. As a result, systems and new users cannot match the data when they receive multiple spreadsheets.",
+    "zh": "Lidl定期发给allocation team维护的booking matrix表格中,POL/POD使用的代码与smartMOOV中记录的代码不一致。例如,booking matrix中宁波的代码为CNNGB,而smartMOOV中代表宁波的是另一个code。目前两边代码的对应关系完全依靠人员记忆来维护,没有统一的数据字典作为中间转换。因此,系统或新用户拿到多份表格时无法将数据匹配起来。"
+  },
+  "frequency": "occasional",
+  "num": 1,
+  "original": "Lidl发给allocation team定期维护的booking matrix表格里的POL/POD的代码和smartmoov里记录的代码不一致，例如booking matrix表格里面的宁波代码是：CNNGB但是smartMOOV里的代表宁波的code是另一个，这个都是靠人的记忆去维护的，并没有一个统一的数据字典，在中间进行替换，这就导致系统或者新用户在拿到多份表格的时候没有办法将数据匹配起来",
+  "rootCause": "structure",
+  "severity": "workaround",
+  "solutionIdea": {
+    "en": "Create a unified data dictionary to translate between the codes used in the booking matrix and in smartMOOV.",
+    "zh": "建立统一的数据字典,在booking matrix与smartMOOV的代码之间进行转换替换。"
+  },
+  "srcLang": "zh",
+  "status": "attributed",
+  "systems": [
+    "smwafz50krjc22",
+    "smwafz50kd2rlh"
+  ],
+  "title": {
+    "en": "POL/POD codes differ between Lidl booking matrix and smartMOOV",
+    "zh": "Lidl booking matrix与smartMOOV的POL/POD代码不一致"
+  },
+  "updatedAt": "2026-11-10T08:42:40.740Z",
+  "updatedBy": "u_7Bc2K4tDS9y_UvTcO8_D8g",
+  "workaround": {
+    "en": "People maintain the code mapping manually from memory.",
+    "zh": "依靠人员记忆手工对应和维护两边的代码。"
+  }
+}

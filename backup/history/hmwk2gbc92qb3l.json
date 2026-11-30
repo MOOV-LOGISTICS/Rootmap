@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-17T02:21:28.194Z",
+  "by": "u_7Bc2K4tDS9y_UvTcO8_D8g",
+  "changes": [
+    {
+      "from": {
+        "en": "PO import missing MOT information, causing booking validation to be rejected",
+        "zh": "PO导入缺少MOT信息,导致booking validation被拒"
+      },
+      "k": "title",
+      "to": {
+        "en": "PO import is missing MOT information and this is only discovered at booking validation, so the PO can only be returned to the supplier for modification",
+        "zh": "PO导入缺少MOT信息,直到booking validation时才被发现，只能退回supplier去修改"
+      }
+    }
+  ],
+  "issue": "imwdc8f6trytrf",
+  "type": "edit"
+}

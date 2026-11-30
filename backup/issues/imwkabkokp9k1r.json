@@ -1,0 +1,50 @@
+{
+  "aiFields": [
+    "title",
+    "description",
+    "causeNote",
+    "workaround",
+    "severity"
+  ],
+  "causeNote": {
+    "en": "The two systems define the same field differently (for example the POD code as country versus region), so the data structures do not align and the values cannot be mapped directly, forcing manual cross-system lookups.",
+    "zh": "两个系统对同一字段（如POD代号）采用不同的粒度或定义（国家与region），字段结构不一致，导致无法直接对应，只能跨系统人工查阅。"
+  },
+  "code": "RM-0005",
+  "createdAt": "2026-11-17T06:01:44.564Z",
+  "createdBy": "u_7Bc2K4tDS9y_UvTcO8_D8g",
+  "customers": [
+    "lidl"
+  ],
+  "departments": null,
+  "description": {
+    "en": "Some fields in VMT and smartMOOV do not fully match, for example CBM and the POD code (which is a country in VMT but a region in smartMOOV). Because the fields are defined differently, staff have to look up information across both systems, and the data is not transparent, which adds to the effort of checking it.",
+    "zh": "VMT与smartMOOV两个系统中的部分字段并不完全匹配，例如CBM，以及POD代号（在VMT中为国家，在smartMOOV中却为region）。由于字段口径不一致，相关人员需要在两个系统之间交叉查阅信息，数据缺乏透明度，增加了核对工作量。"
+  },
+  "frequency": null,
+  "num": 5,
+  "original": "VMT里的字段和smart MOOV的字段，例如CBM，POD代号（VMT内是国家，但是smartMOOV里是region）等信息并不完全匹配，所以现在需要跨系统查阅信息，数据不够透明",
+  "rootCause": [
+    "structure",
+    "opacity",
+    "integration"
+  ],
+  "severity": "workaround",
+  "solutionIdea": null,
+  "srcLang": "zh",
+  "status": "new",
+  "systems": [
+    "smwafz50krjc22",
+    "smwdc8dvqcqg0a"
+  ],
+  "title": {
+    "en": "VMT and smartMOOV fields do not match, requiring cross-system lookups",
+    "zh": "VMT与smartMOOV字段不匹配，需跨系统查阅信息"
+  },
+  "updatedAt": "2026-11-17T06:01:44.564Z",
+  "updatedBy": "u_7Bc2K4tDS9y_UvTcO8_D8g",
+  "workaround": {
+    "en": "Look up information across VMT and smartMOOV manually",
+    "zh": "跨系统查阅VMT和smartMOOV中的信息"
+  }
+}

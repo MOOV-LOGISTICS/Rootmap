@@ -1,0 +1,45 @@
+{
+  "aiFields": [
+    "description",
+    "causeNote",
+    "rootCause",
+    "systems",
+    "customers"
+  ],
+  "causeNote": {
+    "en": "The artical ID represents both packaging updates and additions, with no field or identifier to distinguish the two, so the system cannot recognise the type of PO change. The PO was also filled in incorrectly at shipment, which likely points to a lack of entry rules and checks and leads to amendments after the fact.",
+    "zh": "artical ID同时表示包装的更新和新增，缺少能区分两种变化的字段或标识，系统无法识别PO的变更类型。另外，PO出货时填写有误，说明PO数据录入缺少规则和校验，可能是导致事后还需修改的原因。"
+  },
+  "code": "RM-0006",
+  "createdAt": "2026-11-23T06:23:40.688Z",
+  "createdBy": "u_7Bc2K4tDS9y_UvTcO8_D8g",
+  "customers": [
+    "pepco"
+  ],
+  "departments": null,
+  "description": {
+    "en": "POs sent by PEPCO contain an artical ID and a TCID, and the artical ID may relate to product packaging. Before a PO is shipped, the packaging can be updated or added to, but on the PO both changes appear only as an updated artical ID. The system therefore cannot tell whether the PO content was modified or a new PO was added, and cannot keep tracking the PO status through these IDs. In addition, tickets are sometimes received asking to amend POs that have already been shipped and have completed the whole process to the destination port, because the PO was filled in incorrectly at the time of shipment.",
+    "zh": "PEPCO传来的PO包含artical ID和TCID，其中artical ID可能与产品包装相关。在PO出货之前，包装可能被更新或增加，但这些变化在PO上都只表现为artical ID的更新。系统因此无法判断是PO内容被修改还是PO被新增，也就无法通过这些ID持续追踪PO的状态。此外，有些PO已经出货并走完到目的港的全部流程后，仍收到ticket要求修改PO，原因是出货时的PO信息填写有误。"
+  },
+  "frequency": null,
+  "num": 6,
+  "original": "PEPCO传过来的PO会带artical ID和TCID，artical ID可能会和产品包装相关的内容相关。在PO没有出货之前，包装可能更新，也可能增加。但是这些信息在PO上体现的都是同一个现象，就是artical ID的更新，但是这样并不能让系统感知到这是PO内容更新了，还是PO新增了，系统无法通过这些ID持续追踪PO的状态。并且有些PO都已经出货了，到目的港全部流程都走完了，还有ticket发过来说需要修改PO，因为当时出货的PO填错了",
+  "rootCause": [
+    "structure",
+    "governance"
+  ],
+  "severity": null,
+  "solutionIdea": null,
+  "srcLang": "zh",
+  "status": "new",
+  "systems": [
+    "smwdc8dvqcqg0a"
+  ],
+  "title": {
+    "en": "Changes to PO information cause the system to be unable to track PO status",
+    "zh": "PO的信息变更导致系统无法追踪PO状态"
+  },
+  "updatedAt": "2026-11-23T06:23:40.688Z",
+  "updatedBy": "u_7Bc2K4tDS9y_UvTcO8_D8g",
+  "workaround": null
+}

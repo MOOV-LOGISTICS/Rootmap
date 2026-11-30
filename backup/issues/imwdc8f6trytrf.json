@@ -1,0 +1,48 @@
+{
+  "aiFields": [
+    "description",
+    "workaround",
+    "systems",
+    "customers",
+    "severity"
+  ],
+  "causeNote": {
+    "en": "The PO data itself does not contain an MOT field, and the transport mode specification that Pepco sent by email was not entered into or synchronized with the system. The information can only be passed along offline, so the system is inconsistent with actual requirements.",
+    "zh": "PO数据本身不含MOT字段,而Pepco通过邮件发出的运输模式指定没有被录入或同步到系统,信息只能线下流转,导致系统与实际要求不一致。"
+  },
+  "code": "RM-0003",
+  "createdAt": "2026-11-12T09:20:53.477Z",
+  "createdBy": "u_7Bc2K4tDS9y_UvTcO8_D8g",
+  "customers": [
+    "pepco"
+  ],
+  "departments": null,
+  "description": {
+    "en": "Pepco POs are imported without a specified MOT (mode of transport, e.g. sea, air, rail or sea-air), and the original PO does not contain this information. OHA receives Pepco's instructions for specific shipments (for example sea or air) by offline email, but these instructions are not recorded in the system. As a result, during booking validation OHA rejects orders submitted by suppliers because the customer-required transport mode has changed without the supplier knowing. Today the supplier either has to change the mode after rejection, or is informed offline before submitting; since there is no online record, communication is not transparent.",
+    "zh": "Pepco的PO在导入系统时没有指定MOT(运输模式,如sea、air、rail或sea-air联运),原始PO本身也不包含该信息。OHA会通过线下邮件收到Pepco对个别货物指定海运或空运的要求,但这些要求没有记录在系统中。因此在booking validation环节,OHA会因客户要求的运输模式已变更而拒绝supplier提交的订单,而supplier对此并不知情。目前只能在拒绝后让supplier修改运输模式,或在supplier提交前线下提前告知,线上缺乏记录,沟通不透明。"
+  },
+  "frequency": null,
+  "num": 3,
+  "original": "pepco PO导入时没有指定MOT，例如这票货是希望sea, air, rail还是sea-air联运，并不清楚，原本的PO里面就没有自带这个信息。但是OHA会通过线下邮件的方式收到pepco的一些指定，pepco会通过邮件告诉OHA某一票货希望可以指定海运或者空运，但是这个信息在系统里是没有的，所以在booking validation的时候，OHA会拒绝supplier提交的订单，因为客户要求的运输模式已经变了，但是supplier不知道，所以只能reject之后让supplier修改运输模式，或者提前，在supplier提交之前就线下告知。但是线上缺乏这个信息的记录，交流不够透明",
+  "rootCause": [
+    "integration"
+  ],
+  "severity": "workaround",
+  "solutionIdea": null,
+  "srcLang": "zh",
+  "status": "attributed",
+  "systems": [
+    "smwdc8dvqtdjmh",
+    "smwdc8dvqcqg0a"
+  ],
+  "title": {
+    "en": "PO import is missing MOT information and this is only discovered at booking validation, so the PO can only be returned to the supplier for modification",
+    "zh": "PO导入缺少MOT信息,直到booking validation时才被发现，只能退回supplier去修改"
+  },
+  "updatedAt": "2026-11-17T02:21:28.194Z",
+  "updatedBy": "u_7Bc2K4tDS9y_UvTcO8_D8g",
+  "workaround": {
+    "en": "Reject the supplier's order and ask them to change the transport mode, or inform the supplier offline before they submit.",
+    "zh": "拒绝supplier的订单后让其修改运输模式,或在supplier提交前通过线下方式提前告知。"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "aiFields": [
+    "title",
+    "description",
+    "causeNote",
+    "workaround",
+    "rootCause",
+    "systems",
+    "customers",
+    "severity"
+  ],
+  "causeNote": {
+    "en": "Likely the booking data from these carriers does not flow into the system automatically because an interface or data connection is missing, so it has to be keyed in by hand.",
+    "zh": "这些船司的订舱数据没有自动传入系统,需要人工录入,因此可能是缺少与这些船司之间的接口或数据对接。"
+  },
+  "code": "RM-0004",
+  "createdAt": "2026-11-17T02:41:10.006Z",
+  "createdBy": "u_7Bc2K4tDS9y_UvTcO8_D8g",
+  "customers": [
+    "lidl"
+  ],
+  "departments": null,
+  "description": {
+    "en": "For some of Lidl's carriers (for example OHA of MOOV), users must manually enter the booking number, container type, container quantity, Seal Number, and vessel name and voyage. Manual entry is prone to input errors and increases the cost of later verification.",
+    "zh": "对于Lidl的部分船司(例如MOOV的OHA),需要手动输入booking number、箱型、箱量、Seal Number、船名航次等信息。人工录入容易产生输入错误,并增加后续核对的成本。"
+  },
+  "frequency": null,
+  "num": 4,
+  "original": "Lidl部分船司，例如MOOV的OHA需要手动输入booking number，箱型，箱量，Seal Number, 船名航次等信息这会导致人工输入错误，增加后续核对成本",
+  "rootCause": [
+    "integration"
+  ],
+  "severity": "workaround",
+  "solutionIdea": null,
+  "srcLang": "zh",
+  "status": "new",
+  "systems": [
+    "smwk3337tqpz65"
+  ],
+  "title": {
+    "en": "Manual entry of booking details for some Lidl carriers causes errors",
+    "zh": "Lidl部分船司订舱信息需手动录入易出错"
+  },
+  "updatedAt": "2026-11-17T02:41:10.006Z",
+  "updatedBy": "u_7Bc2K4tDS9y_UvTcO8_D8g",
+  "workaround": {
+    "en": "Enter the information manually and verify it by hand afterwards.",
+    "zh": "手动输入相关信息并在之后进行人工核对。"
+  }
+}

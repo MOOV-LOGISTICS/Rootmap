@@ -1,0 +1,47 @@
+{
+  "aiFields": [
+    "title",
+    "description",
+    "causeNote",
+    "workaround",
+    "rootCause",
+    "systems",
+    "customers"
+  ],
+  "causeNote": {
+    "en": "Likely the P flag is stored only in a few back-end tables and was never added as a standard field to the front end and reports, so the data structure does not support viewing and checking it.",
+    "zh": "可能是P标记只存放在后端个别表中，没有作为统一字段加入前端页面和各类报表，数据结构不能满足查看和核对的需要。"
+  },
+  "code": "RM-0002",
+  "createdAt": "2026-11-10T09:09:39.825Z",
+  "createdBy": "u_7Bc2K4tDS9y_UvTcO8_D8g",
+  "customers": [
+    "lidl"
+  ],
+  "departments": null,
+  "description": {
+    "en": "Lidl updates the priority status of its LOTs periodically (apparently quarterly), and LOTs marked P follow a different ship-planning logic from other LOTs. Determining whether a LOT should be marked P requires an extra step: Lidl periodically emails Marz a table containing Item_number and batch, and Marz uses it to replace or re-mark LOTs in stages, marking those that match the rule as P. However, the system front end has no place that shows whether a LOT is P, and many other reports do not contain the P field, which exists only in a few tables. Yet P must be considered during allocation, so it is probably stored in a back-end table that is not available globally, which makes it hard for people to see and verify which LOTs are marked P.",
+    "zh": "Lidl会按季度（目前看来）更新LOT的priority状态，被标记为P的LOT在排船逻辑上与其他LOT的规则不一致。判断某条LOT是否应标记为P需要额外步骤：Lidl定期通过邮件向Marz发送包含Item_number和batch的表格，Marz据此阶段性地替换或重新标记LOT，符合规则的LOT会被标记为P。然而，系统前端页面没有任何位置显示LOT是否为P，许多其他报表也不包含P这个字段，只有少数几张表格中存在该字段。但在allocation时又必须考虑这一因素，该信息应存放在后端某张表中，并非全局可用，导致相关人员难以确认和核对LOT的P标记。"
+  },
+  "frequency": "occasional",
+  "num": 2,
+  "original": "Lidl的LOT会定期（目前看来是按季度的频率）会更新LOT的priority状态，凡是被标记为P的LOT的排船逻辑和其他LOT的规则不一致。但是如何区分这一条LOT是否需要标记为P，需要有一个额外的步骤：Lidl会定期以邮件的形式发送一张包含Item_number和batch的表格给Marz，然后marz会根据这个表格里的信息阶段性的替换/重新标记LOT，凡是符合这个规则的就会被标记成P，但是这条LOT是否是P在系统里的前端页面上是没有地方展示的，并且很多其他报表里面都没有包含P这个字段，只存在于某几张表格里，但是在allocation的时候又是需要考虑的一个因素，应该存在了后端的某张表里，但不是全局都有的",
+  "rootCause": "structure",
+  "severity": "minor",
+  "solutionIdea": null,
+  "srcLang": "zh",
+  "status": "attributed",
+  "systems": [
+    "smwagy8rekiz7r"
+  ],
+  "title": {
+    "en": "Lidl LOT priority flag P not visible in system front end or most reports",
+    "zh": "Lidl LOT的优先级标记P在系统前端及多数报表中不可见"
+  },
+  "updatedAt": "2026-11-10T09:29:11.481Z",
+  "updatedBy": "u_7Bc2K4tDS9y_UvTcO8_D8g",
+  "workaround": {
+    "en": "Lidl periodically emails Marz a table with Item_number and batch, and Marz uses it to replace or re-mark LOTs in stages.",
+    "zh": "Lidl定期通过邮件向Marz发送包含Item_number和batch的表格，Marz据此阶段性替换或重新标记LOT。"
+  }
+}
